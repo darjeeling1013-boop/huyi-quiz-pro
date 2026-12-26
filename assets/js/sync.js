@@ -211,8 +211,10 @@
   var syncing = false;
   var firstRun = true;
   var lastErrorNotified = false;
+  var lanDisabled = false;
   function syncOnce(){
     if(syncing) return;
+    if(lanDisabled) return;
     /* 已开启云同步时由 cloud.js 负责，避免两套同步同时跑 */
     if(window.HY && HY.cloud && HY.cloud.enabled && HY.cloud.enabled()) return;
     syncing = true;
@@ -231,9 +233,13 @@
           cache: 'no-store',
           body: JSON.stringify({ baseRev: meta.rev, ops: ops })
         }).then(function(r){
-          if(!r.ok) throw new Error('HTTP ' + r.status);
           var ct = r.headers.get('content-type') || '';
-          if(ct.indexOf('json') < 0) throw new Error('not sync server');
+          if(r.status === 404 || r.status === 405 || ct.indexOf('json') < 0){
+            // 当前站点没有局域网同步服务（如部署在公网静态托管上）：静默停用
+            lanDisabled = true;
+            throw new Error('no-lan-sync');
+          }
+          if(!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
         }).then(function(data){
           if(!data || typeof data.rev !== 'number') throw new Error('bad sync response');
@@ -253,6 +259,11 @@
         });
       });
     }).catch(function(err){
+      if(err && err.message === 'no-lan-sync'){
+        syncing = false;
+        firstRun = false;
+        return;
+      }
       if(!lastErrorNotified){
         lastErrorNotified = true;
         showStatus('同步服务未连接，本机数据照常保存', true);
