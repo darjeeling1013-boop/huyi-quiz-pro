@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#0F5E5A">
+<meta name="description" content="湖医刷题 Pro —— 55 科医学题库 + 四级/六级/考研英语单词与短语背诵，离线可用、手机端适配">
+<title>湖医刷题 Pro · 全科题库 + 英语学习</title>
+<script>
+/* 主题先行，避免白闪 */
+(function(){
+  try{
+    var t = localStorage.getItem('hy_theme') || 'auto';
+    var dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    var fs = localStorage.getItem('hy_font') || 'xl';
+    var px = parseFloat(localStorage.getItem('hy_fontSize'));
+    if(!px || isNaN(px)) px = ({sm:14,std:16,lg:20,xl:24})[fs] || 20;
+    px = Math.min(28, Math.max(14, Math.round(px)));
+    /* 电脑端默认进入站内全屏（沉浸）模式，可用右上角按钮退出 */
+    document.documentElement.classList.add('fs-active');
+    document.documentElement.dataset.font = fs;
+    document.documentElement.style.setProperty('--fs-body', px + 'px');
+    document.documentElement.style.setProperty('--fs-stem', Math.round(px * 1.135) + 'px');
+    document.documentElement.style.setProperty('--fs-small', Math.max(12, px - 2) + 'px');
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=1.6.208">
+<link rel="stylesheet" href="assets/css/app.css?v=1.6.208-pc2">
+<link rel="stylesheet" href="assets/css/liquid-glass.css?v=1.6.208">
+<link rel="stylesheet" href="assets/css/study.css?v=1.6.208">
+<link rel="stylesheet" href="assets/css/exam.css?v=1.6.208">
+<link rel="stylesheet" href="assets/css/english.css?v=1.6.208">
+<link rel="stylesheet" href="assets/css/onepager.css?v=1.6.208">
+<link rel="stylesheet" href="assets/css/knowledge.css?v=1.6.208">
+<link rel="stylesheet" href="assets/css/glass-jelly.css?v=1.6.208">
+<link rel="stylesheet" href="assets/css/pc-boost.css?v=1.6.208-pc2">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="湖医刷题">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="湖医刷题 Pro · 全科题库">
+<meta property="og:description" content="55 科 112,245 题，手机 / 平板 / 电脑三端，离线可用。">
+<meta property="og:image" content="https://v9d3hb.kicp.fun/assets/icons/share-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- 免责声明首启弹窗 -->
+<div id="disclaimer" class="modal-mask disclaimer-mask" hidden>
+  <div class="modal disclaimer-modal" role="dialog" aria-modal="true" aria-labelledby="disc-title">
+    <div class="disc-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="1.8"/></svg>
+    </div>
+    <h2 id="disc-title">使用前请阅读免责声明</h2>
+    <div class="disc-body">
+      <p><b>1. 内容来源与整理方式</b>：题库、答案、解析与背诵手册内容，来源于网络公开资源、公开教材、习题资料、课堂笔记及学习反馈，并经整理、去重、排版和部分改写。本站不是官方题库，也不代表任何医学院校、医院、考试机构或教材出版社。</p>
+      <p><b>2. AI 参与及核验限制</b>：部分题目、答案、解析、知识卡和解析文字由 AI 辅助生成、改写、校对或整理；虽经自动化校验和抽样复核，但无法保证逐题均由医学专家审定，可能存在事实错误、逻辑偏差、术语不统一、答案与解析不一致、图片识别错误或版本差异。发现错误可通过站点维护者公布的方式反馈，本站会按低风险原则修正，但不承诺即时处理或逐条回复。</p>
+      <p><b>3. 仅供个人学习参考</b>：本站内容用于医学课程复习、题目练习和知识点自测，不构成医疗建议、诊断依据、处方、治疗方案、用药指导、检验解读或任何形式的专业意见，也不承诺覆盖全部考点、押题命中或与考试原题一致。每日一练、随机练习、模拟考试、正确率与统计结果仅作练习反馈，不代表真实考试成绩或临床能力。</p>
+      <p><b>4. 答案与解析可能存在差异</b>：同一题目在不同教材、指南、版本或授课教师口径下可能存在答案差异；题目答案与解析也可能过时、截断、错位或存在争议。使用时应以最新版教材、权威指南、执业考试大纲及带教老师意见为准；对存疑题目应先核对原始资料，不应把本站答案作为唯一依据。</p>
+      <p><b>5. 严禁用于临床决策</b>：严禁将本站任何内容用于临床诊疗、处方、手术、麻醉、护理操作、急救、用药、检验结果解释或其他医疗行为；不得依据本站内容对真实患者作出诊断或治疗决定。临床问题应由具备资质的医务人员结合患者具体情况处理。</p>
+      <p><b>6. 禁止商业利用与侵权用途</b>：未经权利人书面许可，不得将本站内容用于商业售卖、付费题库、培训招生、出版、二次分发、批量爬取、镜像站、自动化采集、模型训练或其他侵犯著作权、商标权及数据库权利的用途；不得删除或伪造版权标识、来源说明。</p>
+      <p><b>7. 版权归属与侵权处理</b>：题库、教材、图片、商标及其他内容的版权归原权利人所有。本站仅出于学习交流目的整理公开资料，如与其他作品存在雷同，不代表本站拥有版权或认可其全部观点。权利人认为内容侵犯其合法权益的，请联系站点维护者并提供权属证明、具体题目编号或页面位置，本站将依法核实并删除、替换或断开相关链接。</p>
+      <p><b>8. 数据与隐私</b>：本站无账号体系，不收集姓名、手机号、身份证号等身份信息，不上传做题记录，不进行广告追踪或埋点分析。学习进度、错题、收藏、设置与背诵记录仅保存在当前设备的浏览器本地存储中；清除浏览器数据、卸载应用、更换设备或系统清理可能导致记录丢失，请定期使用「我的-数据管理」导出备份。你主动导出或分享的文件由你自行保管并承担相应风险。</p>
+      <p><b>9. 服务可用性与第三方内容</b>：本站为个人学习工具，可能因设备、浏览器、网络、服务器、域名、缓存或第三方服务原因出现中断、加载失败、版本延迟、数据不同步或内容缺失；本站不承诺服务永久可用、无错误或不中断。若页面包含第三方链接或服务，其内容、可用性与隐私政策由第三方负责，本站不承担由此产生的责任。</p>
+      <p><b>10. 责任限制与条款更新</b>：在法律法规允许的范围内，因使用或依赖本站内容、服务中断、数据丢失或第三方链接产生的直接或间接损失，由使用者自行承担；因故意或重大过失造成的损害，按法律规定处理。本站可因内容更新、合规要求或功能调整修改本声明，更新后的文本在页面公布后生效；你继续使用本站即视为接受更新后的声明。如不同意，请停止使用并清除本地数据。</p>
+    </div>
+    <p class="disc-scroll-tip">共 10 条 · 上下滑动查看全文</p>
+    <label class="disc-check">
+      <input type="checkbox" id="disc-agree"> <span>我已阅读并理解上述声明，同意仅将本站用于个人学习</span>
+    </label>
+    <button class="btn btn-primary btn-block" id="disc-enter" disabled>进入题库</button>
+    <p class="disc-foot">继续即表示你已同意本声明 · 可随时在「我的-关于」查看全文</p>
+  </div>
+</div>
+
+<!-- 顶栏 -->
+<header class="app-header" id="appHeader">
+  <div class="header-left">
+    <button class="app-back" id="btnBack" type="button" hidden aria-label="返回上一步" title="返回上一步">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <a class="brand" href="#/home" aria-label="湖医刷题 Pro 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 4l11 5v8c0 6.5-4.6 10.6-11 15-6.4-4.4-11-8.5-11-15V9l11-5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 15h12M16 9v12" stroke="currentColor" stroke-width="1.6"/></svg>
+      </span>
+      <span class="brand-text">湖医刷题<span class="brand-pro">PRO</span></span>
+    </a>
+  </div>
+  <div class="header-center only-desktop">
+    <button class="search-trigger" id="btnSearchTop">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>全库搜题干 / 单科搜全文…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+  </div>
+  <div class="header-right">
+    <button class="icon-btn" id="btnSearch" aria-label="搜索">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+    <button class="icon-btn font-btn" id="btnFont" aria-label="调整阅读字号" title="调整阅读字号">
+      <span class="font-glyph" aria-hidden="true">Aa</span>
+    </button>
+    <button class="icon-btn" id="btnTheme" aria-label="切换主题">
+      <svg viewBox="0 0 24 24" class="ic-sun"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="1.6"/></svg>
+      <svg viewBox="0 0 24 24" class="ic-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 9.79 9.79z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn fs-toggle" id="btnFullscreen" data-fullscreen-toggle aria-label="进入全屏" title="进入全屏" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="ic-fs-enter" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" class="ic-fs-exit" aria-hidden="true"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <a class="avatar" href="#/me" aria-label="我的">我</a>
+  </div>
+</header>
+
+<!-- 全屏悬浮控制：站内沉浸，不触发系统视频全屏 -->
+<div class="fs-hud" id="fsHud" aria-hidden="true">
+  <button class="fs-hud-btn" id="fsBack" aria-label="返回上一页" title="返回上一页">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <div class="fs-hud-right">
+    <button class="fs-hud-btn fs-hud-font" id="fsFont" aria-label="调整阅读字号" title="调整阅读字号"><span class="font-glyph">Aa</span></button>
+    <button class="fs-hud-btn fs-hud-sheet" id="fsSheet" aria-label="答题卡" title="答题卡">卡</button>
+    <button class="fs-hud-btn fs-hud-exit" id="fsExit" data-fullscreen-toggle aria-label="退出全屏" title="退出全屏" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- 侧栏 -->
+<aside class="sidebar" id="sidebar" aria-label="主导航">
+  <nav class="side-nav" aria-label="题库导航">
+    <div class="nav-group">
+      <a class="nav-item" data-route="home" href="#/home" title="今日"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">今日</span></a>
+      <a class="nav-item" data-route="library" href="#/library" title="题库"><span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span class="nav-label">题库</span></a>
+      <a class="nav-item" data-route="exams" href="#/exams" title="考试日程"><span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 9.5h16M8 3.8v3.4M16 3.8v3.4M8.5 13h2M13.5 13h2M8.5 16.5h2"/></svg></span><span class="nav-label">考试日程</span></a>
+      <a class="nav-item" data-route="handbooks" href="#/handbooks" title="背诵手册"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22.5z"/></svg></span><span class="nav-label">背诵手册</span></a>
+      <a class="nav-item" data-route="english" href="#/english" title="英语学习"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a13 13 0 0 1 0 16M12 4a13 13 0 0 0 0 16"/></svg></span><span class="nav-label">英语学习</span></a>
+      <a class="nav-item" data-route="practice" href="#/practice" title="练习"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1-4.2 9.9-9.9a2.1 2.1 0 0 1 3 3l-9.9 9.9-4 1.2z"/><path d="M13.8 6.2l3 3"/></svg></span><span class="nav-label">练习</span></a>
+    </div>
+    <div class="nav-group">
+      <a class="nav-item" data-route="wrong" href="#/wrong" title="错题本"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><span class="nav-label">错题本</span></a>
+      <a class="nav-item" data-route="fav" href="#/fav" title="收藏夹"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.5-5-2.6-5 2.6.9-5.5-4-3.9 5.6-.8z"/></svg></span><span class="nav-label">收藏夹</span></a>
+      <a class="nav-item" data-route="stats" href="#/stats" title="统计"><span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3.5 19h17"/><path d="M5.5 19V12M12 19V6M18.5 19V15"/></svg></span><span class="nav-label">统计</span></a>
+      <a class="nav-item" data-route="me" href="#/me" title="我的"><span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.3"/><path d="M5.2 20c.4-3.8 3.3-5.7 6.8-5.7s6.4 1.9 6.8 5.7"/></svg></span><span class="nav-label">我的</span></a>
+    </div>
+  </nav>
+  <div class="side-foot">
+    <div class="side-progress" title="总题库进度">
+      <div class="side-progress-label"><span>总进度</span><b id="sideProgressPct">0%</b></div>
+      <div class="bar"><i id="sideProgressBar" style="width:0%"></i></div>
+    </div>
+    <p class="side-note">仅供学习参考<br>不构成医疗建议</p>
+  </div>
+</aside>
+<div class="sidebar-mask" id="sidebarMask" hidden></div>
+
+<!-- 主内容 -->
+<main id="main" class="app-main" tabindex="-1">
+  <div id="view" class="view"></div>
+</main>
+
+<!-- 手机底部导航 -->
+<nav class="tabbar only-mobile" id="tabbar" aria-label="底部导航">
+  <a class="tab-item" data-route="home" href="#/home"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span><span>今日</span></a>
+  <a class="tab-item" data-route="library" href="#/library"><span class="tab-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span>题库</span></a>
+  <a class="tab-item tab-center" data-route="practice" href="#/practice"><span class="tab-ic"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1-4.2 9.9-9.9a2.1 2.1 0 0 1 3 3l-9.9 9.9-4 1.2z"/><path d="M13.8 6.2l3 3"/></svg></span><span>练习</span></a>
+  <a class="tab-item" data-route="wrong" href="#/wrong"><span class="tab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><span>错题</span></a>
+  <a class="tab-item" data-route="me" href="#/me"><span class="tab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.3"/><path d="M5.2 20c.4-3.8 3.3-5.7 6.8-5.7s6.4 1.9 6.8 5.7"/></svg></span><span>我的</span></a>
+</nav>
+
+<!-- 通用弹窗/抽屉 -->
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="loading" class="loading-mask" hidden><div class="loading-box"><div class="spinner"></div><p id="loadingText">正在加载…</p></div></div>
+
+<script src="data/manifest.js?v=1.6.208"></script>
+<script src="data/subject_tags.js?v=1.6.208"></script>
+<script src="data/type_index.js?v=1.6.208"></script>
+<script src="data/mnemonics/index.js?v=1.6.208"></script>
+<script src="data/quality/index.js?v=1.6.208"></script>
+<script src="data/onepagers/index.js?v=1.6.208"></script>
+<script src="data/knowledge/index.js?v=1.6.208"></script>
+<script src="data/qid_alias.js?v=1.6.208"></script>
+<script src="data/image_map.js?v=1.6.208"></script>
+<script src="data/study_engines.js?v=1.6.208"></script>
+<script src="data/english/index.js?v=1.6.208"></script>
+<script src="assets/js/pako.min.js?v=1.6.208"></script>
+<script src="assets/js/db.js?v=1.6.208-pc3"></script>
+<script src="assets/js/data.js?v=1.6.208"></script>
+<script src="assets/katex/katex.min.js?v=1.6.208"></script>
+<script src="assets/katex/mhchem.min.js?v=1.6.208"></script>
+<script src="assets/js/math.js?v=1.6.208"></script>
+<script src="assets/js/ui.js?v=1.6.208"></script>
+<script src="assets/js/quiz.js?v=1.6.208"></script>
+<script src="assets/js/views.js?v=1.6.208-pc4"></script>
+<script src="assets/js/study.js?v=1.6.208"></script>
+<script src="assets/js/handbook.js?v=1.6.208"></script>
+<script src="assets/js/onepager.js?v=1.6.208"></script>
+<script src="assets/js/knowledge.js?v=1.6.208"></script>
+<script src="assets/js/exams.js?v=1.6.208"></script>
+<script src="assets/js/english.js?v=1.6.208"></script>
+<script src="assets/js/export.js?v=1.6.208"></script>
+<script src="assets/js/app.js?v=1.6.208-pc2"></script>
+<script src="assets/js/sync.js?v=1.6.208-pc3"></script>
+<script src="assets/js/cloud.js?v=1.6.208-pc3"></script>
+<script>
+(function(){
+  var V='1.6.208';
+  window.HY_VERSION=V;
+  var reloading=false;
+
+  function hardReload(ver){
+    if(reloading) return;
+    ver=ver||V;
+    reloading=true;
+    try{
+      var key='hy_force_'+ver;
+      if(sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key,'1');
+    }catch(e){}
+    var tasks=[];
+    if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+      tasks.push(navigator.serviceWorker.getRegistrations().then(function(rs){
+        return Promise.all(rs.map(function(r){ return r.unregister(); }));
+      }));
+    }
+    if(window.caches && caches.keys){
+      tasks.push(caches.keys().then(function(keys){
+        return Promise.all(keys.filter(function(k){ return k.indexOf('hy-')===0; }).map(function(k){ return caches.delete(k); }));
+      }));
+    }
+    var finish=function(){
+      var hash=location.hash || '';
+      // 用拼接构造版本查询参数，避免发布脚本把它误当成静态资源地址改写。
+      location.replace(location.pathname+'?'+'v='+encodeURIComponent(ver)+'&t='+Date.now()+hash);
+    };
+    // 卸载旧 SW 可能等待当前客户端释放，不能让页面停在清空缓存后的旧内容上。
+    Promise.race([
+      Promise.all(tasks).then(function(){ return true; }).catch(function(){ return true; }),
+      new Promise(function(resolve){ setTimeout(function(){ resolve(false); }, 350); })
+    ]).then(finish);
+  }
+
+  function loadedManifestVersion(){
+    try{ return (window.HY && HY.data && HY.data.manifest && HY.data.manifest.version) || ''; }catch(e){ return ''; }
+  }
+
+  function showUpdateNotice(){
+    if(reloading || document.getElementById('hySwUpdate')) return;
+    var bar=document.createElement('div');
+    bar.id='hySwUpdate';
+    bar.className='sw-update-bar';
+    bar.setAttribute('role','status');
+    bar.setAttribute('aria-live','polite');
+    bar.innerHTML='<span>题库已更新，刷新后使用新版本</span><button type="button">立即刷新</button>';
+    bar.querySelector('button').onclick=function(){
+      reloading=true;
+      location.reload();
+    };
+    document.body.appendChild(bar);
+  }
+
+  if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+    var hadController=!!navigator.serviceWorker.controller;
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+        try{ reg.update(); }catch(e){}
+        setInterval(function(){ reg.update().catch(function(){}); }, 30*60*1000);
+        document.addEventListener('visibilitychange', function(){
+          if(!document.hidden) reg.update().catch(function(){});
+        });
+      }).catch(function(){});
+    });
+    navigator.serviceWorker.addEventListener('message', function(e){
+      if(!e.data || e.data.type!=='HY_SW_ACTIVATED') return;
+      var swVer=String(e.data.version||'').replace(/^hy-core-v/,'');
+      var loadedVer=loadedManifestVersion();
+      // 旧 SW 的 ignoreSearch 可能把上一版核心 JS/manifest 返回给新 HTML；
+      // 新 SW 激活后若版本不一致，立即清缓存并硬刷新，不能让页面停在混合版本。
+      if((swVer && swVer!==V) || (loadedVer && loadedVer!==V)){ hardReload(V); return; }
+      if(hadController) showUpdateNotice();
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(!hadController || reloading) return;
+      showUpdateNotice();
+    });
+  }
+
+  // 兜底：SW 激活消息可能在 HY 数据装载前到达；启动后若 manifest 仍是旧版，直接清缓存重载。
+  setTimeout(function(){
+    if(reloading) return;
+    var loadedVer=loadedManifestVersion();
+    if(loadedVer && loadedVer!==V) hardReload(V);
+  }, 1800);
+
+  // 静态托管可能缓存入口 HTML；版本文件用时间戳绕过缓存，发现新版本就清 SW/缓存后重新打开。
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+    return r.json();
+  }).then(function(j){
+    if(j && j.version && j.version!==V) hardReload(j.version);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

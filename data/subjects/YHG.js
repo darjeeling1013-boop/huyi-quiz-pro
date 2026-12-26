@@ -1,0 +1,1 @@
+window.HY_DATA=window.HY_DATA||{};window.HY_DATA["YHG"]={"id":"YHG","name":"医患沟通概论","category":"医学基础","short":"医患沟通","count":242,"chapters":[{"id":"YHG-C1","name":"总论","file":"YHG-C1.js","count":116},{"id":"YHG-C2","name":"沟通技巧","file":"YHG-C2.js","count":116},{"id":"YHG-C3","name":"坏消息与冲突","file":"YHG-C3.js","count":10}],"split":true};

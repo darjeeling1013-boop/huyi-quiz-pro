@@ -1,0 +1,1 @@
+window.HY_DATA=window.HY_DATA||{};window.HY_DATA["WSC"]={"id":"WSC","name":"微生物切片实验","category":"医学基础","short":"微生物切片","count":277,"chapters":[{"id":"WSC-C1","name":"总论","file":"WSC-C1.js","count":42},{"id":"WSC-C2","name":"细菌学","file":"WSC-C2.js","count":200},{"id":"WSC-C3","name":"真菌学","file":"WSC-C3.js","count":35}],"split":true};

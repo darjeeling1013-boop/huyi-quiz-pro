@@ -1,0 +1,32 @@
+{
+  "name": "湖医刷题 Pro · 全科题库",
+  "short_name": "湖医刷题",
+  "description": "55 科 112,245 题，原文章节优先，按知识章节拆分，手机 / 平板 / 电脑三端，离线可用。",
+  "lang": "zh-CN",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F8F6",
+  "theme_color": "#0F5E5A",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

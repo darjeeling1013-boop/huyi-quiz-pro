@@ -1,0 +1,1 @@
+window.HY_DATA=window.HY_DATA||{};window.HY_DATA["YYH"]={"id":"YYH","name":"医用化学","category":"医学基础","short":"医用化学","count":571,"chapters":[{"id":"YYH-C1","name":"无机与分析","file":"YYH-C1.js","count":477},{"id":"YYH-C2","name":"物理化学","file":"YYH-C2.js","count":81},{"id":"YYH-C3","name":"生物化学","file":"YYH-C3.js","count":13}],"split":true};

@@ -1,0 +1,1 @@
+window.HY_DATA["LN"]={"id":"LN","name":"老年医学","category":"临床医学","short":"老年","count":102,"split":true,"chapters":[{"id":"LN-C1","name":"2023—2024 试卷","file":"LN-C1.js","count":35},{"id":"LN-C2","name":"2022—2023 试卷","file":"LN-C2.js","count":35},{"id":"LN-C3","name":"2021—2022 试卷","file":"LN-C3.js","count":32}]};

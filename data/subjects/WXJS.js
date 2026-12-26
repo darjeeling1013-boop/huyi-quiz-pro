@@ -1,0 +1,1 @@
+window.HY_DATA=window.HY_DATA||{};window.HY_DATA["WXJS"]={"id":"WXJS","name":"文献检索","category":"医学基础","short":"文献检索","count":119,"chapters":[{"id":"WXJS-C1","name":"总论与数据库","file":"WXJS-C1.js","count":102},{"id":"WXJS-C2","name":"检索策略","file":"WXJS-C2.js","count":17}],"split":true};

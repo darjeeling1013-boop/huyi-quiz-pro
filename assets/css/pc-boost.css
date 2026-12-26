@@ -1,0 +1,98 @@
+/* ============================================================
+   电脑大屏阅读增强（自定义补丁）
+   目标：全屏时题目、选项、解析足够大，充分利用宽屏空间
+   基础字号来自 --fs-body（默认 20px，可在 Aa 里 14–28px 调节）
+   ============================================================ */
+
+/* ---------- 答题区：铺开宽屏，不再被 820/1160px 限死 ---------- */
+.practice-body{
+  padding-left:clamp(18px, 2.4vw, 48px);
+  padding-right:clamp(18px, 2.4vw, 48px);
+}
+.practice-body-inner{ max-width: 1500px; }
+@media (min-width: 1100px){
+  .practice-body-inner{
+    max-width: 1640px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr);
+    gap: 36px;
+  }
+  /* 未提交时只有题干列：比默认的 860px 再宽一些，上方长题干不挤成窄条 */
+  .practice-body-inner:not(.has-analysis){
+    max-width: 1280px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .practice-body-inner.has-analysis{
+    max-width: 1640px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr);
+  }
+  .practice-body-inner .a-col .analysis-body{ font-size: calc(var(--fs-body) * 1.05); }
+}
+
+/* ---------- 题干 ---------- */
+.q-meta{ font-size: var(--fs-small); margin-bottom: 14px; }
+.q-mode{ height: 34px; min-height: 34px; padding: 0 14px; font-size: 13px; }
+.q-stem{
+  font-size: calc(var(--fs-body) * 1.55);
+  line-height: 1.72;
+  margin-bottom: 22px;
+}
+.q-stem img{ max-height: 46vh; }
+
+/* ---------- 选项 ---------- */
+.options{ gap: 12px; }
+.option{
+  padding: 16px 18px;
+  gap: 14px;
+  border-radius: 13px;
+  border-width: 1.5px;
+}
+.option .opt-key{
+  width: 32px; height: 32px;
+  font-size: 16px;
+}
+.option .opt-text{
+  font-size: calc(var(--fs-body) * 1.25);
+  line-height: 1.7;
+  padding-top: 3px;
+}
+.option .opt-mark{ font-size: 18px; padding-top: 5px; }
+
+/* ---------- 判断题 / 填空 / 主观题 ---------- */
+.judge-row{ gap: 14px; }
+.judge-btn{ height: 70px; font-size: calc(var(--fs-body) * 1.2); }
+.blank-row span{ font-size: var(--fs-small); }
+.blank-row .input,
+.subjective-box textarea,
+.subjective-box .input{
+  font-size: calc(var(--fs-body) * 1.12);
+  line-height: 1.7;
+}
+.banked-word{ font-size: var(--fs-small); padding: 8px 13px; }
+.banked-line{ font-size: var(--fs-small); }
+.subjective-box .hint{ font-size: var(--fs-small); }
+
+/* ---------- 解析 ---------- */
+.analysis-head b{ font-size: calc(var(--fs-body) * 1.02); }
+.analysis-body{
+  font-size: calc(var(--fs-body) * 1.05);
+  line-height: 1.9;
+  padding: 16px 20px 18px;
+}
+.analysis-tools .btn{ height: 36px; font-size: 13px; }
+
+/* ---------- 底部操作条：按钮更好点 ---------- */
+.practice-actions .btn{ height: 48px; padding: 0 24px; font-size: 16px; }
+.practice-actions .pa-mid{ gap: 12px; }
+.practice-actions .icon-act{ width: 46px; height: 46px; }
+
+/* ---------- 全屏模式下的悬浮按钮略放大 ---------- */
+.fs-hud-btn{ width: 44px; height: 44px; }
+.fs-hud-font .font-glyph{ font-size: 17px; }
+.fs-hud-sheet{ font-size: 15px; }
+
+/* ---------- 小屏保持原样，只在宽屏放大排版 ---------- */
+@media (max-width: 720px){
+  .q-stem{ font-size: calc(var(--fs-body) * 1.28); }
+  .option .opt-text{ font-size: calc(var(--fs-body) * 1.08); }
+  .practice-actions .btn{ height: 44px; padding: 0 16px; font-size: 15px; }
+}

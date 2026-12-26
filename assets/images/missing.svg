@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
+  <rect x="0" y="0" width="640" height="220" rx="10" fill="#F4F1EA" stroke="#D8D2C4"/>
+  <rect x="24" y="24" width="592" height="172" rx="8" fill="#ECE7DC" stroke="#D8D2C4" stroke-dasharray="6 6"/>
+  <text x="320" y="104" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" fill="#6E6A60">原题图片暂无法获取</text>
+  <text x="320" y="136" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#8C877B">请对照教材或原始题库查看</text>
+</svg>

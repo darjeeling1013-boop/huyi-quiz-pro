@@ -1,0 +1,1 @@
+window.HY_DATA=window.HY_DATA||{};window.HY_DATA["YXD"]={"id":"YXD","name":"医学导论","category":"医学基础","short":"医学导论","count":270,"chapters":[{"id":"YXD-C1","name":"医学史与医学观","file":"YXD-C1.js","count":42},{"id":"YXD-C2","name":"医学教育与职业","file":"YXD-C2.js","count":92},{"id":"YXD-C3","name":"卫生系统","file":"YXD-C3.js","count":136}],"split":true};

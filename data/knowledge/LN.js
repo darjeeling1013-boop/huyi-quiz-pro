@@ -1,0 +1,1 @@
+window.HY_KNOWLEDGE=window.HY_KNOWLEDGE||{};window.HY_KNOWLEDGE["LN"]={"id":"LN","name":"老年医学","category":"临床医学","totalQuestions":102,"pointCount":0,"chapters":[{"id":"LN-C1","name":"2023—2024 试卷","count":35},{"id":"LN-C2","name":"2022—2023 试卷","count":35},{"id":"LN-C3","name":"2021—2022 试卷","count":32}],"hasHandbook":true,"hasOnepager":false,"points":[]};

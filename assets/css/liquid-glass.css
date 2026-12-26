@@ -1,0 +1,795 @@
+/* ============================================================
+   湖医刷题 Pro · Liquid Glass 皮肤
+   设计基线：大模糊 + 高饱和 + 10% 纯白叠层 + 1px 亮边 + 轻折射
+   背景：大块柔和色斑、低色数、正文区域保持压暗
+   ============================================================ */
+
+:root{
+  --lg-blur:28px;
+  --lg-blur-panel:64px;
+  --lg-sat:158%;
+  --lg-fill:rgba(255,255,255,.70);
+  --lg-fill-strong:rgba(250,253,251,.82);
+  --lg-fill-hover:rgba(255,255,255,.86);
+  --lg-card:rgba(255,255,255,.67);
+  --lg-card-hover:rgba(255,255,255,.81);
+  --lg-border:rgba(255,255,255,.62);
+  --lg-border-strong:rgba(255,255,255,.86);
+  --lg-highlight:rgba(255,255,255,.72);
+  --lg-shadow:
+    0 14px 38px rgba(16,24,20,.10),
+    inset 0 1px 0 var(--lg-highlight),
+    inset 0 -1px 0 rgba(255,255,255,.16),
+    inset 1px 0 0 rgba(255,255,255,.34),
+    inset -1px 0 0 rgba(15,94,90,.05);
+  --lg-sheen:linear-gradient(135deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.02) 48%,rgba(255,255,255,.07) 76%,rgba(255,255,255,.14) 100%);
+  --lg-ambient:
+    radial-gradient(ellipse 58% 42% at 8% 6%,rgba(15,94,90,.24) 0%,rgba(15,94,90,.08) 38%,transparent 72%),
+    radial-gradient(ellipse 46% 38% at 92% 14%,rgba(29,122,112,.19) 0%,rgba(29,122,112,.05) 42%,transparent 72%),
+    radial-gradient(ellipse 64% 46% at 54% 104%,rgba(31,78,121,.16) 0%,rgba(31,78,121,.04) 46%,transparent 74%),
+    linear-gradient(145deg,#F8F9F7 0%,#EFF4F1 52%,#F4F6F3 100%);
+}
+
+[data-theme="dark"]{
+  --lg-fill:rgba(23,29,27,.66);
+  --lg-fill-strong:rgba(23,29,27,.84);
+  --lg-fill-hover:rgba(30,38,35,.78);
+  --lg-card:rgba(23,29,27,.63);
+  --lg-card-hover:rgba(30,38,35,.75);
+  --lg-border:rgba(255,255,255,.16);
+  --lg-border-strong:rgba(255,255,255,.28);
+  --lg-highlight:rgba(255,255,255,.20);
+  --lg-shadow:
+    0 16px 42px rgba(0,0,0,.36),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.04),
+    inset 1px 0 0 rgba(255,255,255,.08),
+    inset -1px 0 0 rgba(79,179,168,.06);
+  --lg-sheen:linear-gradient(135deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,.01) 48%,rgba(255,255,255,.04) 76%,rgba(255,255,255,.09) 100%);
+  --lg-ambient:
+    radial-gradient(ellipse 58% 42% at 8% 6%,rgba(79,179,168,.15) 0%,rgba(79,179,168,.04) 40%,transparent 72%),
+    radial-gradient(ellipse 46% 38% at 92% 14%,rgba(79,179,168,.11) 0%,rgba(79,179,168,.02) 42%,transparent 72%),
+    radial-gradient(ellipse 64% 46% at 54% 104%,rgba(31,78,121,.16) 0%,rgba(31,78,121,.03) 46%,transparent 74%),
+    linear-gradient(145deg,#0E1312 0%,#111917 52%,#0F1514 100%);
+}
+
+/* 背景：大块、柔和、少色；正文与卡片仍保持压暗的底色 */
+body{
+  background-color:var(--bg);
+  background-image:var(--lg-ambient);
+  background-attachment:fixed;
+  background-size:cover;
+}
+
+/* 练习页不再用整页实色底遮住环境光；只让上下工具条与选项成为玻璃层 */
+.practice-page{
+  background:transparent;
+}
+
+/* 玻璃主体：填充 + 10% 白色叠层 + 1px 亮边 + 内阴影折射 */
+.app-header,
+.sidebar,
+.tabbar,
+.practice-top,
+.practice-actions,
+.modal,
+.sheet-drawer,
+.home-ai-note,
+.quick-item,
+.continue-card,
+.exam-home-entry,
+.analysis,
+.option,
+.judge-btn,
+.subject-card,
+.card,
+.hb-subject,
+.hb-knowledge,
+.hb-card{
+  background-color:var(--lg-fill);
+  background-image:var(--lg-sheen);
+  border-color:var(--lg-border);
+  box-shadow:var(--lg-shadow);
+}
+
+/* 选项卡与判断题保留原有状态色，只补玻璃边缘 */
+.option,
+.judge-btn{
+  border-width:1px;
+  background-color:var(--lg-card);
+}
+
+/* 大面积侧栏使用更强的玻璃底，保证导航文字稳定 */
+.sidebar{
+  background-color:var(--lg-fill-strong);
+  border-right-color:var(--lg-border);
+  box-shadow:8px 0 28px rgba(16,24,20,.06),inset -1px 0 0 rgba(255,255,255,.12);
+}
+
+/* 卡片使用较轻的玻璃底；长列表不逐卡启用高成本背景滤镜 */
+.subject-card,
+.card,
+.hb-subject,
+.hb-knowledge,
+.hb-card{
+  background-color:var(--lg-card);
+}
+
+/* 主要交互面与浮层使用真实背景模糊和饱和度补偿 */
+.app-header,
+.sidebar,
+.tabbar,
+.practice-top,
+.practice-actions,
+.modal,
+.sheet-drawer,
+.home-ai-note,
+.quick-item,
+.continue-card,
+.exam-home-entry,
+.analysis{
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));
+  backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));
+}
+
+/* 大面板使用更深的模糊半径，符合 8%–15% 容器尺寸的视觉尺度 */
+.modal,
+.sheet-drawer,
+.sidebar{
+  -webkit-backdrop-filter:blur(var(--lg-blur-panel)) saturate(var(--lg-sat));
+  backdrop-filter:blur(var(--lg-blur-panel)) saturate(var(--lg-sat));
+}
+
+/* 顶栏、底栏与抽屉的边缘更亮，模拟玻璃切面 */
+.app-header{
+  background-color:var(--lg-fill-strong);
+  border-bottom-color:var(--lg-border);
+  box-shadow:0 8px 28px rgba(16,24,20,.08),inset 0 -1px 0 rgba(255,255,255,.14);
+}
+.tabbar{
+  background-color:var(--lg-fill-strong);
+  border-top-color:var(--lg-border);
+  box-shadow:0 -8px 28px rgba(16,24,20,.08),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.practice-top,
+.practice-actions{
+  background-color:var(--lg-fill-strong);
+  border-color:var(--lg-border);
+  box-shadow:0 8px 28px rgba(16,24,20,.08),inset 0 -1px 0 rgba(255,255,255,.14);
+}
+.modal,
+.sheet-drawer{
+  background-color:var(--lg-fill-strong);
+}
+
+/* 卡片层级：玻璃填充但不逐卡启用高成本背景滤镜，保证长列表滚动 */
+.subject-card,
+.card,
+.hb-subject,
+.hb-knowledge,
+.hb-card{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+/* 交互反馈：保留原有主色，不使用灰色蒙层 */
+.home-ai-note:hover,
+.quick-item:hover,
+.continue-card:hover,
+.exam-home-entry:hover,
+.subject-card:hover,
+.hb-subject:hover{
+  background-color:var(--lg-fill-hover);
+  border-color:var(--lg-border-strong);
+}
+.subject-card:hover,
+.hb-subject:hover,
+.card-hover:hover{
+  background-color:var(--lg-card-hover);
+}
+
+/* 浅色主题下正文的背景仍压暗，避免玻璃透出高亮导致阅读吃力 */
+.home-ai-note,
+.quick-item,
+.continue-card,
+.exam-home-entry,
+.subject-card,
+.hb-subject,
+.hb-knowledge{
+  color:var(--text);
+}
+.hai-copy span,
+.quick-item span,
+.continue-main p,
+.exam-home-copy p,
+.subject-card .sc-meta,
+.subject-card .sc-cat,
+.hb-tagline,
+.hb-subject-stats{
+  color:var(--text-3);
+}
+
+/* 解析、卡片头部等内层区域保持轻微玻璃光泽，不叠加大模糊 */
+.analysis-head{
+  background-color:rgba(255,255,255,.10);
+  border-bottom-color:var(--lg-border);
+}
+[data-theme="dark"] .analysis-head{
+  background-color:rgba(255,255,255,.035);
+}
+.analysis-body{
+  background-color:transparent;
+}
+
+/* 主视觉保留品牌深色，只补亮边与高光，不把正文区玻璃化 */
+.hero{
+  box-shadow:
+    0 18px 42px var(--brand-shadow),
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -1px 0 rgba(255,255,255,.08);
+}
+.hero::after{
+  opacity:.72;
+}
+
+/* 背景大形状不覆盖任何交互内容 */
+body::before{
+  content:none;
+}
+
+/* 不支持背景滤镜时回落到可读的半透明实底 */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .app-header,
+  .sidebar,
+  .tabbar,
+  .practice-top,
+  .practice-actions,
+  .modal,
+  .sheet-drawer,
+  .home-ai-note,
+  .quick-item,
+  .continue-card,
+  .exam-home-entry,
+  .analysis{
+    background-color:var(--lg-fill-strong);
+  }
+  .subject-card,
+  .card,
+  .hb-subject,
+  .hb-knowledge,
+  .hb-card,
+  .option,
+  .judge-btn{
+    background-color:var(--lg-fill-strong);
+  }
+}
+
+/* 打印与极旧浏览器：去掉装饰层，保证文字清楚 */
+@media print{
+  body{
+    background:#fff !important;
+  }
+  .app-header,
+  .sidebar,
+  .tabbar,
+  .modal,
+  .sheet-drawer,
+  .analysis,
+  .home-ai-note,
+  .quick-item,
+  .continue-card,
+  .exam-home-entry,
+  .subject-card,
+  .card,
+  .hb-subject,
+  .hb-knowledge,
+  .hb-card{
+    background:#fff !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+}
+
+/* ============================================================
+   1.6.14 · 毛玻璃 / 果冻手感精修
+   目标：让玻璃有“光”，让点击有“回弹”，不牺牲正文可读性
+   ============================================================ */
+:root{
+  --lg-blur:32px;
+  --lg-blur-panel:72px;
+  --lg-sat:172%;
+  --lg-spring:cubic-bezier(.34,1.56,.64,1);
+  --lg-out:cubic-bezier(.16,1,.3,1);
+  --lg-glint:
+    radial-gradient(120% 100% at 12% 0%,rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 38%,transparent 63%),
+    linear-gradient(105deg,rgba(255,255,255,.10),transparent 34%,transparent 66%,rgba(29,122,112,.045) 88%,rgba(255,255,255,.04));
+  --lg-glint-soft:
+    radial-gradient(120% 90% at 10% 0%,rgba(255,255,255,.17) 0%,rgba(219,244,237,.05) 40%,transparent 60%),
+    linear-gradient(110deg,rgba(255,255,255,.06),transparent 42%,rgba(29,122,112,.025));
+  --lg-sweep:rgba(255,255,255,.26);
+  --lg-lift:
+    0 20px 44px rgba(15,94,90,.14),
+    0 3px 12px rgba(16,24,20,.05);
+}
+
+[data-theme="dark"]{
+  --lg-glint:
+    radial-gradient(120% 100% at 12% 0%,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 38%,transparent 63%),
+    linear-gradient(105deg,rgba(255,255,255,.035),transparent 34%,transparent 66%,rgba(79,179,168,.035) 88%,rgba(255,255,255,.015));
+  --lg-glint-soft:
+    radial-gradient(120% 90% at 10% 0%,rgba(255,255,255,.055) 0%,rgba(79,179,168,.02) 38%,transparent 60%),
+    linear-gradient(110deg,rgba(255,255,255,.022),transparent 42%,rgba(79,179,168,.012));
+  --lg-sweep:rgba(255,255,255,.12);
+  --lg-lift:
+    0 22px 48px rgba(0,0,0,.42),
+    0 0 0 1px rgba(79,179,168,.035);
+}
+
+/* 环境光缓慢漂移：只在桌面端、且用户允许动效时运行 */
+@keyframes lgAmbientDrift{
+  0%{ background-position:0% 0%,100% 0%,50% 100%,0 0; }
+  100%{ background-position:12% 5%,88% 10%,46% 94%,0 0; }
+}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  body{ animation:lgAmbientDrift 34s ease-in-out infinite alternate; }
+}
+
+/* 大面积玻璃面板：增加顶部柔光和斜向反射，制造真实玻璃的层次 */
+.app-header,
+.sidebar,
+.tabbar,
+.modal,
+.sheet-drawer{
+  background-image:var(--lg-glint),var(--lg-sheen);
+}
+
+/* 卡片：轻微高光，不逐卡加背景模糊，保证长列表性能 */
+.home-ai-note,
+.quick-item,
+.continue-card,
+.exam-home-entry,
+.subject-card,
+.card,
+.hb-subject,
+.hb-knowledge,
+.hb-card{
+  background-image:var(--lg-glint-soft),var(--lg-sheen);
+}
+
+/* 部分 hover 规则用了 background 简写，会重置背景图；这里补回玻璃高光 */
+.home-ai-note:hover,
+.quick-item:hover,
+.continue-card:hover,
+.exam-home-entry:hover,
+.subject-card:hover{
+  background-image:var(--lg-glint-soft),var(--lg-sheen);
+}
+
+/* 悬停时的一束扫光，只在有指针的设备上出现 */
+.quick-item,
+.continue-card,
+.exam-home-entry,
+.subject-card{
+  position:relative;
+  overflow:hidden;
+}
+.quick-item::after,
+.continue-card::after,
+.exam-home-entry::after,
+.subject-card::after{
+  content:"";
+  position:absolute; top:-45%; left:-85%; width:38%; height:190%;
+  background:linear-gradient(90deg,transparent,var(--lg-sweep),transparent);
+  transform:rotate(16deg);
+  opacity:0;
+  pointer-events:none;
+  transition:left .62s var(--lg-out),opacity .25s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .quick-item:hover::after,
+  .continue-card:hover::after,
+  .exam-home-entry:hover::after,
+  .subject-card:hover::after{
+    left:135%;
+    opacity:.72;
+  }
+}
+
+/* 果冻回弹：所有可点击表面的位移和阴影都走同一条曲线 */
+.btn,
+.icon-btn,
+.quick-item,
+.continue-card,
+.exam-home-entry,
+.subject-card,
+.option,
+.judge-btn{
+  transition:
+    transform .28s var(--lg-spring),
+    box-shadow .26s var(--lg-out),
+    background-color .18s ease,
+    border-color .18s ease,
+    color .18s ease;
+}
+.nav-item{
+  transition:
+    background-color .18s var(--ease),
+    color .18s var(--ease),
+    border-color .18s var(--ease),
+    box-shadow .18s var(--ease),
+    transform .26s var(--lg-spring);
+}
+.tab-item{
+  transition:transform .26s var(--lg-spring),color .18s var(--ease);
+}
+.tab-item .tab-ic{
+  transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,transform .3s var(--lg-spring);
+}
+
+/* 悬停：轻轻抬起，带一点回弹，阴影扩散 */
+@media (hover:hover) and (pointer:fine){
+  .quick-item:hover{
+    transform:translateY(-3px) scale(1.012);
+    box-shadow:var(--lg-lift),var(--lg-shadow);
+  }
+  .continue-card:hover,
+  .exam-home-entry:hover{
+    transform:translateY(-2px) scale(1.004);
+    box-shadow:var(--lg-lift),var(--lg-shadow);
+  }
+  .subject-card:hover{
+    transform:translateY(-4px) scale(1.008);
+    border-color:var(--lg-border-strong);
+    box-shadow:var(--lg-lift),var(--lg-shadow);
+  }
+  .nav-item:hover{ transform:translateX(2px); }
+  .btn:hover{ transform:translateY(-1px); }
+  .icon-btn:hover{ transform:scale(1.045); }
+  .option:hover,
+  .judge-btn:hover{ transform:translateY(-1px); }
+}
+
+/* 按下：压下去再弹回来，避免“硬邦邦”的线性反馈 */
+.btn:active{ transform:scale(.96); }
+.icon-btn:active{ transform:scale(.94); }
+.nav-item:active{ transform:scale(.985); }
+.tab-item:active{ transform:scale(.965); }
+.quick-item:active,
+.continue-card:active,
+.exam-home-entry:active,
+.subject-card:active{ transform:translateY(0) scale(.985); }
+.option:active,
+.judge-btn:active{ transform:scale(.985); }
+
+/* 选中与切页：图标做一次短促的果冻弹跳 */
+@keyframes lgJellyPop{
+  0%{ transform:scale(.8); }
+  55%{ transform:scale(1.09); }
+  78%{ transform:scale(.97); }
+  100%{ transform:scale(1); }
+}
+.nav-item.active .nav-ic,
+.tab-item.active .tab-ic,
+.option.selected,
+.option.correct,
+.option.wrong,
+.judge-btn.selected{
+  animation:lgJellyPop .4s var(--lg-spring) both;
+}
+
+/* 弹窗：从下方轻轻弹入，而不是直线滑入 */
+@keyframes lgModalIn{
+  0%{ opacity:0; transform:translateY(14px) scale(.94); }
+  62%{ opacity:1; transform:translateY(-2px) scale(1.012); }
+  100%{ opacity:1; transform:translateY(0) scale(1); }
+}
+.modal{ animation:lgModalIn .36s var(--lg-spring) both; }
+
+/* 答题卡抽屉：开合带回弹，和按钮的手感统一 */
+.sheet-drawer{ transition:transform .4s var(--lg-spring); }
+
+/* 深色主题下高光收敛，避免发灰 */
+[data-theme="dark"] .app-header,
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .tabbar,
+[data-theme="dark"] .modal,
+[data-theme="dark"] .sheet-drawer{
+  background-image:var(--lg-glint),var(--lg-sheen);
+}
+
+/* 主按钮与选中态：加一层很薄的釉面，避免纯色块显得平 */
+.btn-primary,
+.nav-item.active,
+.tab-item.active .tab-ic{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 36%,transparent 62%,rgba(0,0,0,.05) 100%);
+}
+.btn-primary{
+  box-shadow:0 6px 16px var(--brand-shadow),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.08);
+}
+.btn-primary:hover{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 36%,transparent 62%,rgba(0,0,0,.05) 100%);
+}
+.nav-item.active{
+  box-shadow:0 8px 20px var(--brand-shadow),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.08);
+}
+.nav-item.active:hover{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,transparent 62%,rgba(0,0,0,.05) 100%);
+}
+.tab-item.active .tab-ic{
+  box-shadow:0 8px 18px rgba(15,94,90,.24),inset 0 1px 0 rgba(255,255,255,.3);
+}
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .nav-item.active,
+[data-theme="dark"] .tab-item.active .tab-ic{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.02) 36%,transparent 62%,rgba(0,0,0,.10) 100%);
+}
+[data-theme="dark"] .nav-item.active{
+  box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.16);
+}
+[data-theme="dark"] .tab-item.active .tab-ic{
+  box-shadow:0 8px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2);
+}
+
+/* 悬停时边框带一点品牌色，玻璃边缘更“活” */
+@media (hover:hover) and (pointer:fine){
+  .quick-item:hover,
+  .continue-card:hover,
+  .exam-home-entry:hover{
+    border-color:color-mix(in srgb,var(--primary) 18%,var(--lg-border-strong));
+  }
+  .subject-card:hover{
+    border-color:color-mix(in srgb,var(--primary) 26%,var(--lg-border-strong));
+  }
+}
+
+/* 卡片悬停扫光会裁切外描边，键盘焦点改用内描边，保证可见 */
+.quick-item:focus-visible,
+.continue-card:focus-visible,
+.exam-home-entry:focus-visible,
+.subject-card:focus-visible{
+  outline:2px solid var(--primary);
+  outline-offset:-3px;
+}
+.option:focus-visible,
+.judge-btn:focus-visible{
+  outline:2px solid var(--primary);
+  outline-offset:-2px;
+}
+
+/* 减少动效：尊重系统设置，仅保留静态玻璃质感 */
+@media (prefers-reduced-motion: reduce){
+  body{ animation:none !important; }
+  .quick-item::after,
+  .continue-card::after,
+  .exam-home-entry::after,
+  .subject-card::after{ display:none; }
+  .modal{ animation:none; }
+  .nav-item.active .nav-ic,
+  .tab-item.active .tab-ic,
+  .option.selected,
+  .option.correct,
+  .option.wrong,
+  .judge-btn.selected{ animation:none; }
+}
+
+/* ============================================================
+   1.6.28 · 口诀速记精选版
+   毛玻璃层叠 + 果冻回弹；60 科索引用轻量玻璃，详情卡才启用背景模糊
+   ============================================================ */
+.mn-global-hero{
+  position:relative; isolation:isolate; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:22px; align-items:center;
+  padding:26px 28px; border:1px solid var(--lg-border); border-radius:22px;
+  background-color:var(--lg-fill-strong);
+  background-image:var(--lg-glint),var(--lg-sheen);
+  box-shadow:var(--lg-shadow),var(--lg-lift);
+  -webkit-backdrop-filter:blur(34px) saturate(176%);
+  backdrop-filter:blur(34px) saturate(176%);
+}
+.mn-global-hero::before{
+  content:""; position:absolute; z-index:-1; width:260px; height:260px; right:-88px; top:-120px;
+  border-radius:50%; background:radial-gradient(circle,rgba(29,122,112,.24),rgba(29,122,112,.04) 52%,transparent 72%);
+  filter:blur(8px);
+}
+.mn-global-hero::after{
+  content:""; position:absolute; z-index:-1; width:210px; height:170px; left:-70px; bottom:-100px;
+  border-radius:50%; background:radial-gradient(circle,rgba(31,78,121,.16),rgba(31,78,121,.02) 60%,transparent 76%);
+  filter:blur(10px);
+}
+.mn-global-copy{ min-width:0; }
+.mn-global-copy h2{
+  margin:7px 0 8px; color:var(--text); font-size:calc(var(--fs-body) + 9px); line-height:1.32;
+  letter-spacing:-.01em; text-wrap:balance;
+}
+.mn-global-copy p{
+  max-width:680px; margin:0; color:var(--text-2); font-size:var(--fs-small); line-height:1.8;
+}
+.mn-global-stats{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.mn-global-stats span{
+  min-width:72px; padding:10px 12px; border:1px solid var(--lg-border); border-radius:14px;
+  background-color:var(--lg-card); background-image:var(--lg-glint-soft),var(--lg-sheen);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),var(--shadow-1);
+  color:var(--text-3); font-size:var(--card-meta); text-align:center; white-space:nowrap;
+}
+.mn-global-stats b{ display:block; margin-bottom:2px; color:var(--primary); font:800 var(--card-number)/1.15 var(--font-en); }
+.mn-global-tools{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center;
+  margin:16px 0 10px;
+}
+.mn-search-lg{ min-height:46px; border-radius:14px; background-color:var(--lg-card); background-image:var(--lg-glint-soft),var(--lg-sheen); box-shadow:var(--shadow-1); }
+.mn-search-lg .input{ padding:12px 0; font-size:var(--fs-body); }
+.mn-global-count{ color:var(--text-3); font-size:var(--fs-small); white-space:nowrap; }
+.mn-global-pills{ margin:0 0 16px; gap:8px; flex-wrap:wrap; }
+.mn-global-pills .pill{ min-height:36px; padding:6px 12px; border-radius:999px; border:1px solid var(--lg-border); background-color:var(--lg-card); color:var(--text-2); }
+.mn-global-pills .pill.active{ color:var(--on-primary); background-color:var(--primary); border-color:var(--primary); box-shadow:0 6px 16px var(--brand-shadow),inset 0 1px 0 rgba(255,255,255,.24); }
+.mn-global-list{ display:flex; flex-direction:column; gap:22px; }
+.mn-cat-block{ display:flex; flex-direction:column; gap:10px; }
+.mn-cat-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.mn-cat-head h2{ font-size:calc(var(--fs-body) + 2px); color:var(--text); }
+.mn-cat-head span{ color:var(--text-3); font-size:var(--card-meta); white-space:nowrap; }
+.mn-subject-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.mn-subject-card{
+  position:relative; overflow:hidden; min-width:0; min-height:152px; display:flex; flex-direction:column;
+  padding:16px 17px 13px; border:1px solid var(--lg-border); border-radius:18px;
+  background-color:var(--lg-card); background-image:var(--lg-glint-soft),var(--lg-sheen);
+  box-shadow:var(--lg-shadow); color:var(--text); text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .34s var(--lg-spring),box-shadow .28s var(--lg-out),background-color .2s ease,border-color .2s ease;
+}
+.mn-subject-card::after,
+.mn-card::after,
+.mn-entry::after{
+  content:""; position:absolute; top:-45%; left:-86%; width:38%; height:190%;
+  background:linear-gradient(90deg,transparent,var(--lg-sweep),transparent);
+  transform:rotate(16deg); opacity:0; pointer-events:none;
+  transition:left .62s var(--lg-out),opacity .25s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .mn-subject-card:hover{ transform:translateY(-4px) scale(1.008); border-color:var(--lg-border-strong); background-color:var(--lg-card-hover); box-shadow:var(--lg-lift),var(--lg-shadow); }
+  .mn-subject-card:hover::after,.mn-card:hover::after,.mn-entry:hover::after{ left:136%; opacity:.7; }
+  .mn-card:hover{ transform:translateY(-3px) scale(1.006); background-color:var(--lg-card-hover); box-shadow:var(--lg-lift),var(--lg-shadow); }
+}
+.mn-subject-card:active,.mn-card:active,.mn-entry:active{ transform:scale(.985); }
+.mn-subject-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.mn-subject-cat{ display:inline-flex; align-items:center; max-width:76%; min-height:24px; padding:0 8px; border-radius:7px; background:color-mix(in srgb,var(--primary-soft) 60%,transparent); color:var(--primary); font-size:var(--card-micro); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mn-subject-count{ flex:none; color:var(--text-3); font:700 var(--card-meta)/1 var(--font-en); white-space:nowrap; }
+.mn-subject-card h3{
+  margin:12px 0 8px; color:var(--text); font-size:calc(var(--fs-body) + 1px); line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.mn-subject-sample{
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+  min-height:2.9em; margin:0; color:var(--text-2); font-size:var(--fs-small); line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.mn-subject-sample b{ color:var(--text); font-weight:600; }
+.mn-subject-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:12px; color:var(--text-3); font-size:var(--card-meta); }
+.mn-subject-go{ color:var(--primary); font-weight:700; }
+
+.mn-entry,.mn-home-entry{
+  position:relative; overflow:hidden; background-color:var(--lg-card); background-image:var(--lg-glint-soft),var(--lg-sheen);
+  border-color:var(--lg-border); box-shadow:var(--lg-shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(158%); backdrop-filter:blur(18px) saturate(158%);
+  transition:transform .32s var(--lg-spring),box-shadow .26s var(--lg-out),background-color .18s ease,border-color .18s ease;
+}
+.mn-home-entry{ margin:14px 0 18px; border-radius:16px; }
+.mn-entry:hover{ background-color:var(--lg-fill-hover); border-color:var(--lg-border-strong); }
+.mn-entry .mn-entry-ic{ background-color:color-mix(in srgb,var(--primary-soft) 68%,transparent); box-shadow:inset 0 1px 0 rgba(255,255,255,.24); }
+
+.mn-card{
+  position:relative; overflow:hidden;
+  background-color:var(--lg-card); background-image:var(--lg-glint-soft),var(--lg-sheen);
+  border-color:var(--lg-border); box-shadow:var(--lg-shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(164%); backdrop-filter:blur(18px) saturate(164%);
+  transition:transform .32s var(--lg-spring),box-shadow .26s var(--lg-out),background-color .2s ease,border-color .2s ease;
+}
+.mn-card-meta span{ background:color-mix(in srgb,var(--surface-3) 66%,transparent); }
+.mn-card-meta b{ letter-spacing:.02em; }
+.mn-card h3{ font-weight:700; }
+.mn-mnemonic{
+  border:1px solid color-mix(in srgb,var(--primary) 12%,var(--lg-border));
+  border-left:3px solid var(--primary);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--primary-soft) 68%,transparent),color-mix(in srgb,var(--lg-card) 82%,transparent));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+}
+.mn-mnemonic p{ letter-spacing:.01em; text-wrap:pretty; }
+.mn-practice{
+  display:inline-flex; align-items:center; min-height:38px; padding:0 10px; border-radius:999px;
+  transition:transform .28s var(--lg-spring),background-color .18s ease,color .18s ease;
+}
+.mn-practice:hover{ background:color-mix(in srgb,var(--primary-soft) 55%,transparent); }
+.mn-practice:active{ transform:scale(.93); }
+.mn-card.is-hit{ outline:2px solid color-mix(in srgb,var(--primary) 62%,transparent); outline-offset:4px; box-shadow:0 0 0 7px color-mix(in srgb,var(--primary) 10%,transparent),var(--lg-lift),var(--lg-shadow); }
+.mn-return{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin:-2px 0 12px; color:var(--text-3); font-size:var(--card-meta);
+}
+.mn-return a{ color:var(--primary); font-weight:600; }
+.mn-tools-compact{ grid-template-columns:minmax(0,1.5fr) minmax(140px,.72fr) auto; }
+.mn-results{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+/* 进页时轻微浮起；只作用于当前打开的科目卡，避免列表重排 */
+@keyframes mnRise{
+  from{ opacity:.01; transform:translateY(9px) scale(.985); }
+  to{ opacity:1; transform:none; }
+}
+@keyframes mnJelly{
+  0%{ transform:scale(.94); }
+  55%{ transform:scale(1.035); }
+  78%{ transform:scale(.99); }
+  100%{ transform:scale(1); }
+}
+.mn-hero{ animation:mnRise .38s var(--lg-spring) both; }
+.mn-card{ animation:mnRise .34s var(--lg-spring) both; }
+.mn-subject-card{ animation:mnRise .36s var(--lg-spring) both; }
+.mn-global-pills .pill:active,.mn-subject-card:active,.mn-practice:active{ animation:mnJelly .34s var(--lg-spring); }
+
+/* 资源入口由 3 列改为自适应列，新增口诀入口不会单独掉到下一行 */
+.lib-resource-row{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:980px){ .lib-resource-row{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+@media (max-width:980px){
+  .mn-global-hero{ grid-template-columns:1fr; gap:16px; padding:22px; }
+  .mn-global-stats{ justify-content:flex-start; }
+  .mn-subject-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:720px){
+  .mn-global-hero{ padding:19px 18px; border-radius:19px; }
+  .mn-global-copy h2{ font-size:calc(var(--fs-body) + 7px); }
+  .mn-global-tools{ grid-template-columns:1fr; gap:7px; }
+  .mn-global-count{ justify-self:start; }
+  .mn-global-list{ gap:18px; }
+  .mn-subject-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .mn-subject-card{ min-height:150px; padding:13px 13px 11px; }
+  .mn-tools-compact{ grid-template-columns:1fr; }
+  .mn-results{ grid-template-columns:1fr; }
+  .mn-return{ margin-top:0; }
+}
+@media (max-width:380px){
+  .mn-global-stats span{ min-width:64px; padding:8px 9px; }
+  .mn-subject-grid{grid-template-columns:1fr;}
+  .mn-subject-card h3{ font-size:var(--fs-body); }
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .mn-global-hero,.mn-entry,.mn-home-entry,.mn-card,.mn-search-lg{ background-color:var(--lg-fill-strong); }
+}
+@media (prefers-reduced-motion:reduce){
+  .mn-hero,.mn-card,.mn-subject-card{ animation:none !important; }
+  .mn-subject-card::after,.mn-card::after,.mn-entry::after{ display:none !important; }
+  .mn-subject-card:hover,.mn-card:hover,.mn-entry:hover{ transform:none !important; }
+}
+
+/* 详情页主卡与统计块也走同一层毛玻璃 */
+.mn-hero{
+  border-color:var(--lg-border); border-radius:20px;
+  background-color:var(--lg-fill-strong);
+  background-image:var(--lg-glint),var(--lg-sheen);
+  box-shadow:var(--lg-shadow),var(--lg-lift);
+  -webkit-backdrop-filter:blur(30px) saturate(172%);
+  backdrop-filter:blur(30px) saturate(172%);
+}
+.mn-stats span{
+  border-color:var(--lg-border); background-color:var(--lg-card); background-image:var(--lg-glint-soft),var(--lg-sheen);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--shadow-1);
+}
+.mn-tools select,.mn-tools .btn{
+  border-color:var(--lg-border); background-color:var(--lg-card);
+}
+
+/* 详情页移动端压缩：先看到口诀，不被说明卡挡住 */
+@media (max-width:720px){
+  .mn-hero{ padding:15px 16px; border-radius:16px; margin:0 0 10px; }
+  .mn-hero-label{ font-size:9px; letter-spacing:.14em; }
+  .mn-hero h2{ margin:4px 0 0; font-size:calc(var(--fs-body) + 3px); line-height:1.35; }
+  .mn-hero-copy p{ display:none; }
+  .mn-stats{ margin-top:9px; gap:6px; }
+  .mn-stats span{ padding:6px 10px; font-size:var(--card-meta); }
+  .mn-stats b{ display:inline; margin:0 3px 0 0; font-size:calc(var(--fs-body) + 1px); }
+  .mn-tools-compact{ grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+  .mn-tools-compact .mn-search{ grid-column:1/-1; }
+  .mn-tools-compact #mnChapter{ min-width:0; width:100%; }
+  .mn-tools-compact #mnRandom{ white-space:nowrap; }
+  .mn-return{ margin:0 0 8px; }
+}

@@ -1,0 +1,1 @@
+window.HY_DATA=window.HY_DATA||{};window.HY_DATA["DXX"]={"id":"DXX","name":"党校培训题库","category":"公共/思政","short":"湖医党校","count":1371,"chapters":[{"id":"DXX-C1","name":"党史与党章","file":"DXX-C1.js","count":1225},{"id":"DXX-C2","name":"理论与思想","file":"DXX-C2.js","count":116},{"id":"DXX-C3","name":"纪律与作风","file":"DXX-C3.js","count":30}],"split":true};

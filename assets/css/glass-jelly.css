@@ -1,0 +1,1216 @@
+/* ============================================================
+   湖医刷题 Pro · 1.6.33 全域液态玻璃 / 果冻回弹
+   参考 OriginOS 7 的「光影美学 + 动态透彩 + 弹性反馈」，不复制系统图标。
+   文字优先：玻璃只做层次，不做大面积糊白；长列表不逐项叠加重模糊。
+   ============================================================ */
+
+:root{
+  --surface:rgba(255,255,255,.62);
+  --surface-2:rgba(255,255,255,.54);
+  --surface-3:rgba(255,255,255,.46);
+
+  --lg-blur:26px;
+  --lg-blur-panel:46px;
+  --lg-sat:150%;
+  --lg-fill:rgba(255,255,255,.68);
+  --lg-fill-strong:rgba(255,255,255,.84);
+  --lg-fill-hover:rgba(255,255,255,.90);
+  --lg-card:rgba(255,255,255,.58);
+  --lg-card-hover:rgba(255,255,255,.80);
+  --lg-border:rgba(255,255,255,.80);
+  --lg-border-strong:rgba(255,255,255,.96);
+
+  --g2-blur:22px;
+  --g2-blur-panel:44px;
+  --g2-sat:150%;
+  --g2-fill:rgba(255,255,255,.68);
+  --g2-fill-strong:rgba(255,255,255,.84);
+  --g2-card:rgba(255,255,255,.58);
+  --g2-card-hover:rgba(255,255,255,.80);
+  --g2-edge:rgba(255,255,255,.80);
+  --g2-edge-strong:rgba(255,255,255,.96);
+  --g2-sheen:
+    radial-gradient(130% 92% at 10% -16%,rgba(255,255,255,.54) 0%,rgba(255,255,255,.16) 34%,transparent 63%),
+    linear-gradient(112deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.04) 28%,transparent 47%,rgba(255,255,255,.08) 72%,rgba(31,78,121,.018) 100%);
+  --g2-sheen-soft:
+    radial-gradient(120% 86% at 11% -18%,rgba(255,255,255,.38) 0%,rgba(255,255,255,.10) 37%,transparent 64%),
+    linear-gradient(110deg,rgba(255,255,255,.13),transparent 44%,rgba(255,255,255,.045) 76%,rgba(31,78,121,.012));
+  --g2-shadow:
+    0 16px 36px rgba(31,78,121,.075),
+    0 3px 12px rgba(16,24,20,.045),
+    0 0 0 1px rgba(31,78,121,.045),
+    inset 0 1px 0 rgba(255,255,255,.90),
+    inset 0 -14px 22px -18px rgba(31,78,121,.12),
+    inset 0 -1px 0 rgba(31,78,121,.035),
+    inset 1px 0 0 rgba(255,255,255,.34),
+    inset -1px 0 0 rgba(31,78,121,.025);
+  --g2-lift:
+    0 22px 44px rgba(31,78,121,.10),
+    0 4px 14px rgba(16,24,20,.055),
+    inset 0 1px 0 rgba(255,255,255,.94);
+  --g2-spring:cubic-bezier(.22,1.38,.36,1);
+  --g2-bounce:cubic-bezier(.34,1.56,.64,1);
+  --g2-out:cubic-bezier(.16,1,.3,1);
+  --g2-glow:0 0 0 1px rgba(15,94,90,.05),0 0 0 6px rgba(15,94,90,.07);
+}
+
+[data-theme="dark"]{
+  --surface:rgba(27,34,31,.70);
+  --surface-2:rgba(30,38,35,.62);
+  --surface-3:rgba(33,42,39,.54);
+
+  --lg-fill:rgba(25,32,29,.74);
+  --lg-fill-strong:rgba(23,30,27,.88);
+  --lg-fill-hover:rgba(38,47,43,.86);
+  --lg-card:rgba(25,32,29,.70);
+  --lg-card-hover:rgba(39,48,44,.84);
+  --lg-border:rgba(255,255,255,.16);
+  --lg-border-strong:rgba(255,255,255,.30);
+
+  --g2-fill:rgba(25,32,29,.74);
+  --g2-fill-strong:rgba(23,30,27,.88);
+  --g2-card:rgba(25,32,29,.70);
+  --g2-card-hover:rgba(39,48,44,.84);
+  --g2-edge:rgba(255,255,255,.16);
+  --g2-edge-strong:rgba(255,255,255,.30);
+  --g2-sheen:
+    radial-gradient(130% 92% at 10% -16%,rgba(255,255,255,.12) 0%,rgba(255,255,255,.035) 34%,transparent 63%),
+    linear-gradient(112deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.012) 28%,transparent 47%,rgba(79,179,168,.030) 72%,rgba(255,255,255,.016) 100%);
+  --g2-sheen-soft:
+    radial-gradient(120% 86% at 11% -18%,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 37%,transparent 64%),
+    linear-gradient(110deg,rgba(255,255,255,.03),transparent 44%,rgba(79,179,168,.018) 76%,rgba(255,255,255,.012));
+  --g2-shadow:
+    0 18px 46px rgba(0,0,0,.38),
+    0 3px 12px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.17),
+    inset 0 -16px 24px -18px rgba(0,0,0,.55),
+    inset 0 -1px 0 rgba(0,0,0,.18),
+    inset 1px 0 0 rgba(255,255,255,.075),
+    inset -1px 0 0 rgba(79,179,168,.05);
+  --g2-lift:
+    0 26px 58px rgba(0,0,0,.46),
+    0 5px 16px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+/* ---------- 统一环境光：整页一张连续纸面，无分区、无拼贴色块 ---------- */
+html{ background:#eef5f1; }
+/* html 与 body 同时着色：body 高度为 100%，长页面滚出首屏后不能露出浅色画布 */
+html[data-theme="dark"]{ background:#0f1a17; }
+body{
+  background-color:#eef5f1;
+  background-image:
+    radial-gradient(ellipse 100% 78% at 50% -20%,rgba(15,94,90,.10) 0%,rgba(15,94,90,.025) 46%,transparent 72%);
+  background-attachment:fixed;
+  background-size:cover;
+  position:relative;
+  isolation:isolate;
+}
+[data-theme="dark"] body{
+  background-color:#0f1a17;
+  background-image:
+    radial-gradient(ellipse 100% 78% at 50% -20%,rgba(79,179,168,.10) 0%,rgba(79,179,168,.022) 46%,transparent 72%);
+}
+[data-theme="dark"] .hero{
+  background:linear-gradient(135deg,#071f1d 0%,#0b3b37 56%,#0e5c54 100%);
+}
+
+/* ---------- 桌面列线：资源卡与科目卡共用同一 4 列栅格 ---------- */
+@media (min-width:1000px){
+  .lib-resource-row{
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:14px !important;
+  }
+}
+
+/* ---------- 大面板：真正有厚度的玻璃 ---------- */
+.app-header,
+.sidebar,
+.tabbar,
+.practice-top,
+.practice-actions,
+.modal,
+.sheet-drawer,
+.momo-paper,
+.loading-box,
+.sw-update-bar,
+.disclaimer-modal{
+  background-color:var(--g2-fill-strong);
+  background-image:var(--g2-sheen);
+  border-color:var(--g2-edge);
+  box-shadow:var(--g2-shadow);
+  -webkit-backdrop-filter:blur(var(--g2-blur-panel)) saturate(var(--g2-sat));
+  backdrop-filter:blur(var(--g2-blur-panel)) saturate(var(--g2-sat));
+}
+
+/* 顶栏、底栏与侧栏比弹层更透，和整页纸面连成一体 */
+.app-header,
+.tabbar,
+.sidebar{
+  background-color:var(--g2-fill);
+}
+
+/* 顶栏、底栏、练习工具条：亮切面 + 轻微内折 */
+.app-header{
+  border-bottom-color:var(--g2-edge);
+  box-shadow:0 10px 32px rgba(16,24,20,.08),inset 0 -1px 0 rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.tabbar{
+  border-top-color:var(--g2-edge);
+  box-shadow:0 -10px 32px rgba(16,24,20,.10),inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(15,94,90,.06);
+}
+.practice-top,
+.practice-actions{
+  border-color:var(--g2-edge);
+  box-shadow:0 10px 32px rgba(16,24,20,.08),inset 0 -1px 0 rgba(255,255,255,.14);
+}
+.sidebar{
+  border-right-color:var(--g2-edge);
+  box-shadow:8px 0 32px rgba(16,24,20,.07),inset -1px 0 0 rgba(255,255,255,.15);
+}
+.modal,
+.sheet-drawer{
+  padding-top:22px;
+}
+.sheet-drawer{ padding-top:0; }
+
+/* ---------- 全域卡片：统一透彩、顶部柔光、底部压色 ---------- */
+.home-ai-note,
+.quick-item,
+.continue-card,
+.exam-home-entry:not(.eng-home-entry),
+.lib-resource-card,
+.card,
+.today-item,
+.weak-row,
+.target-list,
+.type-group,
+.type-card,
+.type-sheet-btn,
+.stat-card,
+.chart-card,
+.me-hero,
+.setting-group,
+.setting-row,
+.about-block,
+.guide-card,
+.guide-faq,
+.guide-link,
+.guide-disc-details,
+.quality-block,
+.quality-stat,
+.quality-dispute-row,
+.exam-board,
+.exam-next,
+.exam-item,
+.eng-card,
+.eng-exam-card,
+.eng-quickbar,
+.eng-study-entry,
+.eng-list,
+.eng-side-card,
+.eng-loading,
+.eng-empty,
+.eng-answer-panel,
+.eng-reveal,
+.eng-search .input,
+.hb-tile,
+.hb-subject,
+.hb-mini-card,
+.hb-trap-item,
+.hb-chapter,
+.hb-knowledge,
+.hb-card,
+.hb-check-item,
+.hb-search,
+.hb-kind-tabs,
+.hb-reader-head,
+.hb-controls,
+.hb-chapter-nav,
+.hb-more,
+.mn-card,
+.mn-subject-card,
+.mn-entry,
+.mn-entry.mn-home-entry,
+.mn-search,
+.mn-search-lg,
+.mn-global-hero,
+.op-subject-card,
+.op-recall,
+.op-recall-card,
+.op-empty,
+.op-tools,
+.op-type-filter,
+.op-table-wrap,
+.kn-card,
+.kl-card,
+.study-section,
+.study-action,
+.study-detail-head,
+.study-detail-body,
+.path-card,
+.slice-card,
+.layer-card,
+.router-card,
+.option-card,
+.metrics-card,
+.case-summary,
+.stroke-step,
+.lab-control,
+.chain-body,
+.slice-view,
+.tree-group,
+.kn-select{
+  background-color:var(--g2-card);
+  background-image:var(--g2-sheen-soft);
+  border-color:var(--g2-edge);
+  box-shadow:var(--g2-shadow);
+}
+/* 大面积卡片再补一层极轻的真实模糊，列表仍不逐项叠加 */
+@media (min-width:901px){
+  .home-ai-note,
+  .quick-item,
+  .continue-card,
+  .exam-home-entry:not(.eng-home-entry),
+  .lib-resource-card,
+  .card,
+  .eng-card,
+  .eng-list,
+  .eng-side-card,
+  .exam-board,
+  .exam-next,
+  .hb-tile,
+  .hb-knowledge,
+  .mn-card,
+  .mn-subject-card,
+  .mn-entry,
+  .op-subject-card,
+  .op-recall,
+  .kn-card,
+  .kl-card,
+  .study-section,
+  .study-detail-body,
+  .path-card,
+  .slice-card,
+  .layer-card,
+  .router-card{
+    -webkit-backdrop-filter:blur(16px) saturate(162%);
+    backdrop-filter:blur(16px) saturate(162%);
+  }
+}
+/* 首页、题库资源入口和单张卡片数量少，移动端也启用真实模糊 */
+.home-ai-note,
+.quick-item,
+.continue-card,
+.exam-home-entry:not(.eng-home-entry),
+.lib-resource-card,
+.eng-card,
+.exam-board,
+.exam-next,
+.hb-reader-head,
+.hb-controls,
+.mn-global-hero,
+.op-tools,
+.op-recall,
+.analysis{
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  backdrop-filter:blur(14px) saturate(160%);
+}
+
+/* 长列表不逐卡模糊，保留通透但保证滚动帧率 */
+.subject-card,
+.chapter-row,
+.hb-subject,
+.hb-card,
+.hb-chapter,
+.type-card,
+.eng-row,
+.exam-item,
+.op-subject-card,
+.kn-card,
+.path-card,
+.slice-card,
+.layer-card,
+.router-card,
+.metrics-card,
+.option-card,
+.case-summary,
+.tree-group{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+/* 深色主题的填充更低，但保留玻璃边缘 */
+[data-theme="dark"] .home-ai-note,
+[data-theme="dark"] .quick-item,
+[data-theme="dark"] .continue-card,
+[data-theme="dark"] .exam-home-entry:not(.eng-home-entry),
+[data-theme="dark"] .lib-resource-card,
+[data-theme="dark"] .card,
+[data-theme="dark"] .subject-card,
+[data-theme="dark"] .chapter-row,
+[data-theme="dark"] .hb-subject,
+[data-theme="dark"] .hb-knowledge,
+[data-theme="dark"] .hb-card,
+[data-theme="dark"] .hb-chapter,
+[data-theme="dark"] .hb-mini-card,
+[data-theme="dark"] .hb-trap-item,
+[data-theme="dark"] .mn-card,
+[data-theme="dark"] .mn-subject-card,
+[data-theme="dark"] .mn-entry,
+[data-theme="dark"] .op-subject-card,
+[data-theme="dark"] .op-recall-card,
+[data-theme="dark"] .kn-card,
+[data-theme="dark"] .kl-card,
+[data-theme="dark"] .study-section,
+[data-theme="dark"] .path-card,
+[data-theme="dark"] .slice-card,
+[data-theme="dark"] .layer-card,
+[data-theme="dark"] .router-card,
+[data-theme="dark"] .type-card,
+[data-theme="dark"] .eng-card,
+[data-theme="dark"] .eng-list,
+[data-theme="dark"] .eng-row,
+[data-theme="dark"] .exam-item{
+  background-color:var(--g2-card);
+}
+
+/* 卡片 hover：不是灰色蒙层，而是一层更亮的玻璃 */
+.home-ai-note:hover,
+.quick-item:hover,
+.continue-card:hover,
+.exam-home-entry:not(.eng-home-entry):hover,
+.lib-resource-card:hover,
+.subject-card:hover,
+.chapter-row:hover,
+.hb-subject:hover,
+.hb-knowledge:hover,
+.hb-card:hover,
+.hb-chapter:hover,
+.mn-card:hover,
+.mn-subject-card:hover,
+.mn-entry:hover,
+.op-subject-card:hover,
+.op-recall-card:hover,
+.kn-card:hover,
+.kl-card:hover,
+.path-card:hover,
+.slice-card:hover,
+.layer-card:hover,
+.router-card:hover,
+.type-card:hover,
+.eng-card:hover,
+.eng-row:hover,
+.exam-item:hover{
+  background-color:var(--g2-card-hover);
+  border-color:var(--g2-edge-strong);
+  box-shadow:var(--g2-lift);
+}
+
+/* ---------- 卡片内部的小表面：同步透彩 ---------- */
+.card-pad,
+.analysis,
+.sheet-sum,
+.sheet-num,
+.banked-pool,
+.target-group-head,
+.guide-label,
+.guide-code,
+.hb-answer,
+.hb-point-list,
+.hb-part,
+.hb-card-actions,
+.hb-card-meta,
+.op-card-hints span,
+.op-recall-progress,
+.op-recall-tag,
+.eng-tag,
+.eng-status,
+.study-pill,
+.lab-status,
+.lab-output,
+.lab-presets{
+  background-color:var(--surface-2);
+  border-color:var(--g2-edge);
+}
+
+/* ---------- 选项、判断、题目卡：答案色不被玻璃覆盖 ---------- */
+.option{
+  border-width:1px;
+  background-color:var(--g2-card);
+  background-image:var(--g2-sheen-soft);
+  border-color:var(--g2-edge);
+  box-shadow:var(--g2-shadow);
+  transition:transform .30s var(--g2-spring),box-shadow .24s var(--g2-out),background-color .18s ease,border-color .18s ease,color .18s ease;
+  -webkit-backdrop-filter:blur(10px) saturate(160%);
+  backdrop-filter:blur(10px) saturate(160%);
+}
+.option:hover:not(.selected):not(.correct):not(.wrong):not(.disabled){
+  background-color:var(--g2-card-hover);
+  border-color:var(--g2-edge-strong);
+}
+.option.selected,
+.judge-btn.selected{
+  background-color:color-mix(in srgb,var(--primary-soft) 68%,transparent);
+  background-image:var(--g2-sheen-soft);
+  box-shadow:var(--g2-glow),var(--g2-shadow);
+}
+.option.correct,
+.judge-btn.correct{
+  background-color:color-mix(in srgb,var(--success-soft) 82%,transparent);
+  background-image:var(--g2-sheen-soft);
+  box-shadow:0 0 0 1px rgba(22,163,74,.20),var(--g2-shadow);
+}
+.option.wrong,
+.judge-btn.wrong{
+  background-color:color-mix(in srgb,var(--danger-soft) 82%,transparent);
+  background-image:var(--g2-sheen-soft);
+  box-shadow:0 0 0 1px rgba(220,38,38,.18),var(--g2-shadow);
+}
+.option:active:not(.disabled){ transform:scale(.972); }
+
+.judge-btn{
+  border-width:1px;
+  background-color:var(--g2-card);
+  background-image:var(--g2-sheen-soft);
+  border-color:var(--g2-edge);
+  box-shadow:var(--g2-shadow);
+  transition:transform .30s var(--g2-spring),box-shadow .24s var(--g2-out),background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.judge-btn:active{ transform:scale(.965); }
+.judge-btn.selected{ box-shadow:var(--g2-glow),var(--g2-shadow); }
+
+/* 解析：玻璃层里保留答案色 */
+.analysis{
+  background-color:var(--g2-fill);
+  background-image:var(--g2-sheen);
+  border-color:var(--g2-edge);
+  box-shadow:var(--g2-shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+}
+.analysis-head{
+  background-color:rgba(255,255,255,.15);
+  border-bottom-color:var(--g2-edge);
+}
+[data-theme="dark"] .analysis-head{
+  background-color:rgba(255,255,255,.045);
+}
+
+/* ---------- 输入框、筛选器、搜索：玻璃内嵌 ---------- */
+.input,
+.textarea,
+select.input,
+.search-box .input,
+.eng-search .input,
+.hb-search,
+.hb-reader-search,
+.hb-selects select,
+.exam-search,
+.exam-select select,
+.kn-select,
+.op-search,
+.op-tools .op-search{
+  background-color:rgba(255,255,255,.48);
+  background-image:var(--g2-sheen-soft);
+  border-color:var(--g2-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(15,94,90,.04);
+  -webkit-backdrop-filter:blur(14px) saturate(158%);
+  backdrop-filter:blur(14px) saturate(158%);
+}
+[data-theme="dark"] .input,
+[data-theme="dark"] .textarea,
+[data-theme="dark"] select.input,
+[data-theme="dark"] .search-box .input,
+[data-theme="dark"] .eng-search .input,
+[data-theme="dark"] .hb-search,
+[data-theme="dark"] .hb-reader-search,
+[data-theme="dark"] .hb-selects select,
+[data-theme="dark"] .exam-search,
+[data-theme="dark"] .exam-select select,
+[data-theme="dark"] .kn-select,
+[data-theme="dark"] .op-search{
+  background-color:rgba(23,30,27,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.18);
+}
+.input:focus,
+.textarea:focus,
+select.input:focus,
+.hb-search:focus-within,
+.hb-selects select:focus,
+.exam-search:focus-within,
+.exam-select select:focus{
+  border-color:color-mix(in srgb,var(--primary) 62%,var(--g2-edge));
+  box-shadow:0 0 0 4px rgba(15,94,90,.08),inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+/* Pills、筛选按钮、章节切换：按下有回弹 */
+.pill,
+.op-pills button,
+.op-tool-btn,
+.op-type-pills button,
+.eng-alpha-btn,
+.eng-opt-btn,
+.eng-font-ctl button,
+.exam-clear,
+.exam-range button,
+.hb-kind-tabs button,
+.hb-toc-item,
+.hb-back,
+.hb-more,
+.hb-check-item,
+.hb-chapter>summary,
+.target-mini,
+.ch-type-btn{
+  transition:transform .30s var(--g2-spring),background-color .18s ease,border-color .18s ease,box-shadow .24s var(--g2-out),color .18s ease;
+}
+.pill:active,
+.op-pills button:active,
+.op-tool-btn:active,
+.op-type-pills button:active,
+.eng-alpha-btn:active,
+.eng-opt-btn:active,
+.eng-font-ctl button:active,
+.exam-clear:active:not(:disabled),
+.exam-range button:active,
+.hb-kind-tabs button:active,
+.hb-toc-item:active,
+.hb-back:active,
+.hb-more:active,
+.hb-check-item:active,
+.hb-chapter>summary:active,
+.target-mini:active,
+.ch-type-btn:active{
+  transform:scale(.945);
+}
+.pill.active,
+.op-tool-btn.active,
+.op-type-pills button.active,
+.hb-kind-tabs button.active{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.24),transparent 58%);
+  box-shadow:0 8px 18px var(--brand-shadow),inset 0 1px 0 rgba(255,255,255,.32);
+}
+
+/* ---------- 按钮：全局弹簧回弹 + 点触柔光 ---------- */
+button,
+.btn,
+.icon-btn,
+.icon-act,
+.action-link,
+.search-trigger,
+.op-link-btn,
+.mn-practice,
+.eng-act,
+.eng-nav-btn,
+.eng-icon-btn,
+.eng-float-btn,
+.eng-shuffle,
+.hb-link,
+.kl-link,
+.kn-practice,
+.study-link,
+.tree-item,
+.router-card,
+.slice-card,
+.path-card,
+.subject-card,
+.lib-resource-card,
+.chapter-row,
+.exam-item,
+.eng-row,
+.eng-exam-card,
+.hb-subject,
+.hb-knowledge,
+.hb-card,
+.mn-card,
+.mn-subject-card,
+.mn-entry,
+.op-subject-card,
+.op-recall-card,
+.kn-card,
+.kl-card,
+.type-card,
+.option-card,
+.metrics-card,
+.case-summary,
+.study-action{
+  transition:
+    transform .32s var(--g2-spring),
+    box-shadow .26s var(--g2-out),
+    background-color .18s ease,
+    border-color .18s ease,
+    color .18s ease;
+}
+button:active,
+.btn:active,
+.icon-btn:active,
+.icon-act:active,
+.action-link:active,
+.search-trigger:active,
+.op-link-btn:active,
+.mn-practice:active,
+.eng-act:active,
+.eng-nav-btn:active,
+.eng-icon-btn:active,
+.eng-float-btn:active,
+.eng-shuffle:active,
+.hb-link:active,
+.kl-link:active,
+.kn-practice:active,
+.study-link:active,
+.tree-item:active,
+.router-card:active,
+.slice-card:active,
+.path-card:active,
+.subject-card:active,
+.lib-resource-card:active,
+.chapter-row:active,
+.exam-item:active,
+.eng-row:active,
+.eng-exam-card:active,
+.hb-subject:active,
+.hb-knowledge:active,
+.hb-card:active,
+.mn-card:active,
+.mn-subject-card:active,
+.mn-entry:active,
+.op-subject-card:active,
+.op-recall-card:active,
+.kn-card:active,
+.kl-card:active,
+.type-card:active,
+.option-card:active,
+.metrics-card:active,
+.case-summary:active,
+.study-action:active{
+  transform:scale(.975);
+}
+.btn-primary:active,
+.btn-soft:active,
+.search-trigger:active,
+.mn-practice:active,
+.study-link:active{
+  box-shadow:var(--g2-glow),var(--g2-shadow);
+}
+.icon-btn:active,
+.icon-act:active{
+  transform:scale(.92);
+}
+
+/* 顶栏图标 / 底栏：轻弹 */
+.app-header .icon-btn,
+.app-header .icon-act,
+.app-header .app-back,
+.tab-item,
+.tab-item .tab-ic,
+.nav-item,
+.nav-item .nav-ic{
+  transition:transform .32s var(--g2-spring),color .18s ease,background-color .18s ease,box-shadow .24s var(--g2-out);
+}
+.app-header .icon-btn:active,
+.app-header .icon-act:active,
+.app-header .app-back:active{ transform:scale(.92); }
+.tab-item:active{ transform:scale(.985); }
+.tab-item:active .tab-ic{ transform:scale(.90); }
+.nav-item:active{ transform:scale(.985); }
+.nav-item:active .nav-ic{ transform:scale(.92); }
+
+/* 选中页签：绿色玻璃方块 + 果冻弹跳 */
+.tab-item.active .tab-ic,
+.tab-center.active .tab-ic{
+  background-color:var(--primary);
+  background-image:
+    radial-gradient(110% 100% at 22% 0%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 42%,transparent 70%),
+    linear-gradient(145deg,rgba(255,255,255,.10),transparent 46%,rgba(0,0,0,.10));
+  color:#fff;
+  transform:translateY(-1px) scale(1.035);
+  box-shadow:
+    0 10px 22px rgba(15,94,90,.28),
+    0 0 0 1px rgba(255,255,255,.22),
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -1px 0 rgba(0,0,0,.16);
+  animation:g2JellyPop .56s var(--g2-bounce) both;
+}
+.tab-item.active,
+.tab-center.active{ font-weight:650; }
+
+/* 页面进入：从下方轻轻浮起，不是生硬切换 */
+@keyframes g2PageIn{
+  0%{ opacity:.58; }
+  100%{ opacity:1; }
+}
+/* 只做透明度过渡：一旦在 .view 上保留 transform，内部 position:fixed 的练习页会被错误地
+   以 .view 为包含块，顶栏下方会露出底层页面。 */
+.view{ animation:g2PageIn .30s var(--g2-out) both; }
+
+@keyframes g2JellyPop{
+  0%{ transform:scale(.82) translateY(2px); }
+  46%{ transform:scale(1.12) translateY(-2px); }
+  70%{ transform:scale(.965) translateY(0); }
+  86%{ transform:scale(1.025); }
+  100%{ transform:scale(1.035) translateY(-1px); }
+}
+
+@keyframes g2ModalIn{
+  0%{ opacity:.2; transform:translateY(18px) scale(.92); }
+  62%{ opacity:1; transform:translateY(-3px) scale(1.012); }
+  82%{ transform:translateY(1px) scale(.997); }
+  100%{ opacity:1; transform:none; }
+}
+.modal{ animation:g2ModalIn .42s var(--g2-bounce) both; }
+.sheet-drawer{ transition:transform .42s var(--g2-bounce),opacity .2s ease; }
+
+/* 弹层遮罩：磨砂而不是纯黑 */
+.modal-mask,
+.sidebar-mask,
+.sheet-mask,
+.loading-mask{
+  background:rgba(10,14,12,.38);
+  -webkit-backdrop-filter:blur(12px) saturate(128%);
+  backdrop-filter:blur(12px) saturate(128%);
+}
+
+/* ---------- 顶部主视觉：保留品牌深绿，补玻璃切面 ---------- */
+.hero,
+.hb-hero,
+.study-hero,
+.eng-mast,
+.op-hero,
+.op-reader-hero{
+  box-shadow:
+    0 18px 46px var(--brand-shadow),
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(0,0,0,.12);
+}
+.hero::after,
+.hb-hero::after,
+.study-hero::after,
+.eng-mast::after,
+.op-hero::after{
+  opacity:.88;
+}
+
+/* ---------- 按钮和卡片的扫光：只在有指针设备启用 ---------- */
+.lib-resource-card,
+.subject-card,
+.chapter-row,
+.hb-subject,
+.hb-knowledge,
+.mn-card,
+.mn-subject-card,
+.op-subject-card,
+.kn-card,
+.path-card,
+.slice-card{
+  position:relative;
+  overflow:hidden;
+}
+.lib-resource-card::after,
+.chapter-row::after,
+.hb-subject::after,
+.hb-knowledge::after,
+.mn-card::after,
+.mn-subject-card::after,
+.op-subject-card::after,
+.kn-card::after{
+  content:"";
+  position:absolute; top:-45%; left:-86%; width:38%; height:190%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);
+  transform:rotate(16deg);
+  opacity:0;
+  pointer-events:none;
+  transition:left .62s var(--g2-out),opacity .24s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .lib-resource-card:hover::after,
+  .chapter-row:hover::after,
+  .hb-subject:hover::after,
+  .hb-knowledge:hover::after,
+  .mn-card:hover::after,
+  .mn-subject-card:hover::after,
+  .op-subject-card:hover::after,
+  .kn-card:hover::after{
+    left:135%;
+    opacity:.64;
+  }
+  .subject-card:hover,
+  .hb-subject:hover,
+  .hb-knowledge:hover,
+  .mn-subject-card:hover,
+  .op-subject-card:hover,
+  .kn-card:hover,
+  .path-card:hover,
+  .slice-card:hover{
+    transform:translateY(-4px) scale(1.006);
+  }
+  .lib-resource-card:hover,
+  .chapter-row:hover,
+  .type-card:hover,
+  .eng-row:hover,
+  .exam-item:hover{
+    transform:translateY(-2px) scale(1.002);
+  }
+  .icon-btn:hover,
+  .icon-act:hover,
+  .app-back:hover{ transform:scale(1.04); }
+  .tab-item:hover .tab-ic{ transform:translateY(-1px) scale(1.03); }
+}
+
+/* 选项选中时的小弹跳 */
+@keyframes g2OptionPop{
+  0%{ transform:scale(.96); }
+  55%{ transform:scale(1.018); }
+  100%{ transform:scale(1); }
+}
+.option.selected,
+.option.correct,
+.option.wrong,
+.judge-btn.selected{
+  animation:g2OptionPop .34s var(--g2-bounce) both;
+}
+
+/* 题干卡：练习页的主阅读面板，单独用轻玻璃而不是让文字浮在背景上 */
+.q-stem{
+  padding:14px 16px;
+  border:1px solid var(--g2-edge);
+  border-radius:14px;
+  background-color:var(--g2-card);
+  background-image:var(--g2-sheen-soft);
+  box-shadow:var(--g2-shadow);
+  -webkit-backdrop-filter:blur(10px) saturate(158%);
+  backdrop-filter:blur(10px) saturate(158%);
+}
+[data-theme="dark"] .q-stem{
+  background-color:var(--g2-card);
+  background-image:var(--g2-sheen-soft);
+}
+/* 桌面端未提交时只有题干列：居中收窄，避免右侧大面积空白 */
+@media (min-width:1100px){
+  .practice-body-inner:not(.has-analysis){
+    max-width:860px;
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+/* ---------- 深色主题的可读性兜底 ---------- */
+[data-theme="dark"] .analysis-body,
+[data-theme="dark"] .disc-body,
+[data-theme="dark"] .hb-analysis,
+[data-theme="dark"] .hb-detail,
+[data-theme="dark"] .eng-row-meaning,
+[data-theme="dark"] .mn-subject-sample,
+[data-theme="dark"] .op-recall-fact,
+[data-theme="dark"] .path-card{
+  color:var(--text-2);
+}
+
+/* ---------- 平板 / 手机：降低模糊半径，避免中低端设备掉帧 ---------- */
+@media (max-width:900px){
+  :root{
+    --g2-blur:18px;
+    --g2-blur-panel:30px;
+    --lg-blur:18px;
+    --lg-blur-panel:32px;
+  }
+  body{ background-attachment:scroll; }
+  .view{ animation-duration:.28s; }
+}
+@media (max-width:420px){
+  :root{
+    --g2-blur:16px;
+    --g2-blur-panel:26px;
+    --lg-blur:16px;
+    --lg-blur-panel:28px;
+  }
+  .lib-resource-card,
+  .subject-card,
+  .chapter-row,
+  .hb-subject,
+  .hb-knowledge,
+  .hb-card,
+  .mn-card,
+  .mn-subject-card,
+  .op-subject-card,
+  .kn-card,
+  .path-card,
+  .slice-card{
+    border-radius:14px;
+  }
+}
+
+/* ---------- 无障碍：减少透明和动效 ---------- */
+@media (prefers-reduced-motion:reduce){
+  .view,.modal,.sheet-drawer,.option.selected,.option.correct,.option.wrong,.judge-btn.selected,.tab-item.active .tab-ic,.tab-center.active .tab-ic{
+    animation:none !important;
+    transition:none !important;
+    transform:none !important;
+  }
+  button:active,
+  .btn:active,
+  .icon-btn:active,
+  .subject-card:active,
+  .lib-resource-card:active,
+  .chapter-row:active,
+  .option:active,
+  .judge-btn:active{ transform:none !important; }
+  .lib-resource-card::after,
+  .chapter-row::after,
+  .hb-subject::after,
+  .hb-knowledge::after,
+  .mn-card::after,
+  .mn-subject-card::after,
+  .op-subject-card::after,
+  .kn-card::after{ display:none !important; }
+}
+@media (prefers-contrast:more){
+  :root{
+    --surface:rgba(255,255,255,.88);
+    --surface-2:rgba(255,255,255,.82);
+    --surface-3:rgba(255,255,255,.76);
+    --g2-card:rgba(255,255,255,.90);
+    --g2-fill:rgba(255,255,255,.88);
+    --g2-fill-strong:rgba(252,255,253,.96);
+    --g2-edge:rgba(255,255,255,.98);
+  }
+  body{ background-image:none; background-color:#f7faf8; }
+  body::before{ display:none; }
+  [data-theme="dark"]{
+    --surface:rgba(18,24,22,.94);
+    --surface-2:rgba(21,28,25,.90);
+    --surface-3:rgba(24,32,29,.84);
+    --g2-card:rgba(18,24,22,.94);
+    --g2-fill:rgba(18,24,22,.92);
+    --g2-fill-strong:rgba(16,22,20,.97);
+    --g2-edge:rgba(255,255,255,.40);
+  }
+  [data-theme="dark"] body{ background-color:#0b1211; }
+}
+
+/* 不支持背景滤镜的浏览器：改用更实的磨砂底 */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{
+    --surface:rgba(255,255,255,.84);
+    --surface-2:rgba(255,255,255,.76);
+    --surface-3:rgba(255,255,255,.68);
+    --g2-card:rgba(255,255,255,.84);
+    --g2-fill-strong:rgba(250,253,251,.92);
+  }
+  [data-theme="dark"]{
+    --surface:rgba(23,29,27,.86);
+    --surface-2:rgba(27,34,31,.76);
+    --surface-3:rgba(30,38,35,.68);
+    --g2-card:rgba(23,29,27,.86);
+  }
+}
+
+/* 打印：还原白纸 */
+@media print{
+  body{ background:#fff !important; }
+  body::before{ display:none !important; }
+  .app-header,.tabbar,.sidebar,.modal,.sheet-drawer,.option,.judge-btn,.analysis,.card,.subject-card,.hb-subject,.hb-knowledge,.hb-card,.mn-card,.mn-subject-card,.op-subject-card{
+    background:#fff !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+}
+
+/* ============================================================
+   1.6.33 · 科目页信息层级与题库暗色卡片
+   目标：减少科目页大块按钮，题库暗色不再是一片灰块
+   ============================================================ */
+
+/* 科目页：一屏先看到科目、进度和主操作 */
+.subject-hero{
+  align-items:flex-start;
+  padding:20px 22px 18px;
+  background-image:linear-gradient(155deg,rgba(255,255,255,.72),rgba(240,248,245,.54));
+  border-color:rgba(15,94,90,.12);
+  box-shadow:0 8px 28px rgba(16,24,20,.06),inset 0 1px 0 rgba(255,255,255,.72);
+}
+.subject-hero .sh-main{ min-width:0; }
+.subject-hero .sh-topline{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:6px 10px; flex-wrap:wrap;
+  margin-bottom:2px;
+}
+.subject-hero .sh-cat{
+  color:var(--primary); font-weight:600; letter-spacing:.12em;
+}
+.subject-hero .sh-chapters{
+  flex:none; display:inline-flex; align-items:center; height:auto; min-height:24px; padding:2px 9px;
+  border:1px solid var(--line); border-radius:999px; background:var(--surface-2);
+  color:var(--text-2); font-size:var(--card-micro); font-weight:500; line-height:1.2; white-space:nowrap;
+  margin-left:auto;
+}
+.subject-hero h1{ margin:5px 0 5px; }
+.subject-hero .sh-meta{ gap:10px 18px; }
+.subject-hero .sh-ring-wrap{
+  flex:none; width:max-content; min-width:76px; max-width:96px; display:flex; flex-direction:column; align-items:center; gap:5px;
+}
+.subject-hero .sh-ring{ width:72px; height:72px; }
+.subject-hero .sh-ring-wrap > span{
+  color:var(--text-3); font-size:var(--card-micro); line-height:1.2; letter-spacing:.04em; white-space:nowrap;
+}
+.subject-actions{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+  margin-top:14px; align-items:stretch;
+}
+.subject-actions .sa-main{ grid-column:1/-1; height:44px; }
+.subject-actions .sa-quick{ height:38px; font-size:13px; }
+.subject-tools{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px;
+  margin-top:9px;
+}
+.subject-tools .subject-tool{
+  min-width:0; height:34px; padding:0 8px; border:1px solid var(--line); border-radius:9px;
+  background:var(--surface-2); color:var(--text-2); font-size:12px; font-weight:500;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.subject-tools .subject-tool:hover{
+  border-color:var(--primary); color:var(--primary); background:var(--primary-softer);
+}
+.subject-tools .subject-tool:active{ transform:scale(.96); }
+
+@media (min-width:701px){
+  .subject-actions{ display:flex; flex-wrap:wrap; align-items:center; }
+  .subject-actions .sa-main{ flex:1 1 260px; max-width:420px; }
+  .subject-actions .sa-quick{ flex:0 1 150px; }
+  .subject-tools{ display:flex; flex-wrap:wrap; }
+  .subject-tools .subject-tool{ flex:0 1 auto; min-width:88px; padding:0 13px; }
+}
+
+/* 暗色题库：卡片从“平灰块”变成有边缘光和层次的暗玻璃 */
+[data-theme="dark"] .subject-card{
+  background-color:rgba(54,70,63,.985);
+  background-image:
+    radial-gradient(120% 100% at 8% -18%,rgba(255,255,255,.10),transparent 54%),
+    linear-gradient(150deg,rgba(79,179,168,.06),transparent 48%);
+  border-color:rgba(255,255,255,.20);
+  box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.17);
+}
+[data-theme="dark"] .subject-card:hover{
+  background-color:rgba(62,80,72,.98);
+  border-color:rgba(126,216,205,.32);
+  box-shadow:0 18px 38px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.16);
+}
+[data-theme="dark"] .subject-card::before{
+  width:4px;
+  background:linear-gradient(180deg,#7ed8cd,#176f66 72%,rgba(23,111,102,.35));
+  opacity:.92;
+  box-shadow:0 0 18px rgba(79,179,168,.22);
+}
+[data-theme="dark"] .subject-card .sc-tags .tag{
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.055);
+  color:#d8e3df;
+}
+[data-theme="dark"] .subject-card .sc-tags .tag-warning{
+  border-color:rgba(226,181,88,.24);
+  background:rgba(226,181,88,.10);
+  color:#e6c77e;
+}
+[data-theme="dark"] .subject-card .sc-tags .tag-primary{
+  border-color:rgba(103,202,190,.22);
+  background:rgba(79,179,168,.10);
+  color:#91ddd3;
+}
+[data-theme="dark"] .subject-card .sc-meta{ color:rgba(232,236,234,.62); }
+[data-theme="dark"] .subject-card .sc-meta b{ color:#edf3f0; }
+[data-theme="dark"] .subject-card .bar{ background:rgba(255,255,255,.10); }
+[data-theme="dark"] .subject-card .bar i{
+  background:linear-gradient(90deg,#4fb3a8,#8fe0d5);
+  box-shadow:0 0 12px rgba(79,179,168,.28);
+}
+[data-theme="dark"] .subject-card .sc-pct{ color:#8fe0d5; }
+[data-theme="dark"] .subject-card .sc-go{ color:#9be5dc; }
+
+/* 科目页暗色也保留同样的收口 */
+[data-theme="dark"] .subject-hero{
+  background-image:
+    radial-gradient(110% 90% at 10% -12%,rgba(255,255,255,.07),transparent 58%),
+    linear-gradient(155deg,rgba(28,38,34,.82),rgba(16,24,21,.72));
+  border-color:rgba(255,255,255,.10);
+  box-shadow:0 14px 36px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.09);
+}
+[data-theme="dark"] .subject-hero .sh-chapters{
+  border-color:rgba(255,255,255,.10); background:rgba(255,255,255,.055); color:var(--text-2);
+}
+[data-theme="dark"] .subject-tools .subject-tool{
+  border-color:rgba(255,255,255,.10); background:rgba(255,255,255,.045); color:var(--text-2);
+}
+[data-theme="dark"] .subject-tools .subject-tool:hover{
+  border-color:rgba(126,216,205,.28); color:#a9eee4; background:rgba(79,179,168,.10);
+}
+
+[data-theme="dark"] .lib-resource-card{
+  background-color:rgba(30,42,37,.72);
+  border-color:rgba(255,255,255,.12);
+}
+
+/* 1.6.33 · 题库进度条与暗色资源卡再收一层 */
+.subject-card .bar{ background:var(--primary-soft) !important; }
+.subject-card .bar i{ background:linear-gradient(90deg,var(--primary),var(--primary-bright)); }
+[data-theme="dark"] .subject-card .bar{ background:rgba(255,255,255,.12) !important; }
+[data-theme="dark"] .lib-resource-card{
+  background-color:rgba(39,52,47,.90);
+  background-image:radial-gradient(120% 100% at 8% -18%,rgba(255,255,255,.075),transparent 54%);
+  border-color:rgba(255,255,255,.14);
+}
+
+/* 320 窄屏：科目页不被进度环挤窄 */
+@media (max-width:360px){
+  .subject-hero{ padding:16px 16px 14px; gap:10px; }
+  .subject-hero .sh-ring-wrap{ width:58px; }
+  .subject-hero .sh-ring{ width:56px; height:56px; }
+  .subject-hero .sh-ring-wrap > span{ font-size:9px; }
+  .subject-hero .sh-topline{ gap:6px; }
+  .subject-hero .sh-cat{
+    flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .subject-hero .sh-chapters{ padding:0 6px; font-size:9px; height:22px; }
+  .subject-tools{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .subject-tools .subject-tool{ font-size:11px; padding:0 6px; }
+}
+
+/* 200% 页面缩放（390×844 等效 195×422 CSS）：科目、设置与质控卡收口，避免文字被裁切 */
+@media (max-width:280px){
+  .subject-hero{ flex-direction:column; align-items:stretch; gap:10px; padding:14px 12px 12px; }
+  .subject-hero .sh-main{ width:100%; }
+  .subject-hero .sh-cat{
+    flex:1 1 100%; min-width:0; white-space:normal; overflow:visible; text-overflow:clip;
+    overflow-wrap:anywhere;
+  }
+  .subject-hero .sh-chapters{ margin-left:0; }
+  .subject-hero .sh-ring-wrap{ align-self:flex-end; width:58px; min-width:0; max-width:none; }
+  .subject-hero .sh-ring{ width:48px; height:48px; }
+  .subject-actions{ grid-template-columns:minmax(0,1fr); }
+  .subject-actions .btn{ width:100%; }
+  .subject-actions #sContinue,
+  .subject-actions #sHandbook,
+  .subject-actions #sExport,
+  .subject-actions #sMnemonics{ grid-column:auto; }
+  .subject-tools{ grid-template-columns:minmax(0,1fr); }
+  .subject-tools .subject-tool{ width:100%; min-width:0; height:38px; padding:0 10px; text-align:left; }
+  .setting-row.is-control{ flex-direction:column; align-items:stretch; gap:8px; }
+  .setting-row.is-control > .seg-ctrl{
+    width:100%; max-width:none; margin-left:0; justify-content:flex-start; flex-wrap:wrap;
+  }
+  .setting-row.is-control > .seg-ctrl button{ flex:1 1 auto; min-width:0; padding:0 7px; font-size:12px; }
+  .momo-setting{ display:grid !important; grid-template-columns:38px minmax(0,1fr); gap:8px; align-items:center; }
+  .momo-setting-copy{ min-width:0; overflow-wrap:anywhere; }
+  .momo-setting .action-link{ grid-column:2; justify-self:start; }
+  .quality-grid{ grid-template-columns:minmax(0,1fr); }
+  .quality-stat b{ font-size:20px; overflow-wrap:anywhere; }
+  .study-gate{ display:grid; grid-template-columns:38px minmax(0,1fr); gap:8px; align-items:start; }
+  .study-gate .sg-orb{ grid-row:1 / 3; }
+  .study-gate .sg-copy{ min-width:0; }
+  .study-gate .sg-kicker,
+  .study-gate .sg-copy b,
+  .study-gate .sg-copy span:last-child{ white-space:normal; overflow-wrap:anywhere; }
+  .study-gate .sg-go{ grid-column:2; justify-self:start; white-space:normal; }
+  .hb-stats{ grid-template-columns:minmax(0,1fr); gap:8px; margin-top:16px; }
+  .hb-stats>div{ padding-top:8px; }
+  .hb-stats b{ font-size:20px; white-space:normal; overflow-wrap:anywhere; }
+  .today-item b{ font-size:18px; }
+}

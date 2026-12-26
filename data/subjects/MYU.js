@@ -1,0 +1,1 @@
+window.HY_DATA=window.HY_DATA||{};window.HY_DATA["MYU"]={"id":"MYU","name":"马克思主义基本原理","category":"公共/思政","short":"马原","count":854,"chapters":[{"id":"MYU-C1","name":"马克思主义哲学","file":"MYU-C1.js","count":423},{"id":"MYU-C2","name":"政治经济学","file":"MYU-C2.js","count":284},{"id":"MYU-C3","name":"科学社会主义","file":"MYU-C3.js","count":147}],"split":true};
